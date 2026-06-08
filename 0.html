@@ -91,18 +91,25 @@
 
         .search-box input {
             width: 100%;
-            padding: 10px 16px;
-            font-size: 0.9rem;
-            border: 1px solid #e2e8f0;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            border: 1.5px solid #b8cdf5;
             border-radius: 60px;
-            background: #ffffff;
-            transition: all 0.2s;
+            background: #f8faff;
+            transition: all 0.25s;
             outline: none;
+            color: #0f172a;
+        }
+
+        .search-box input::placeholder {
+            color: #64748b;
+            font-weight: 400;
         }
 
         .search-box input:focus {
             border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
         }
 
         .sort-group {
@@ -394,9 +401,7 @@
                 flex-direction: column;
             }
             .detail-panel {
-                position: relative;
-                top: 0;
-                max-height: none;
+                display: none;
             }
             .toolbar {
                 flex-direction: column;
@@ -526,64 +531,44 @@
                 font-size: 0.7rem;
             }
 
-            .detail-panel {
-                min-width: 0;
-                border-radius: 20px;
-            }
-
-            .detail-header {
-                padding: 16px 16px 10px;
-            }
-
-            .detail-header h2 {
-                font-size: 1.2rem;
-            }
-
-            .detail-badge {
-                font-size: 0.6rem;
-                padding: 3px 10px;
-            }
-
-            .detail-content {
-                padding: 12px 16px 20px;
-            }
-
-            .info-row {
-                padding: 10px 0;
-                flex-direction: column;
-                gap: 4px;
-            }
-
-            .info-row .info-label {
-                width: auto;
-                font-size: 0.75rem;
-            }
-
-            .info-value {
-                font-size: 0.85rem;
-            }
-
-            .discount-highlight {
-                font-size: 0.85rem;
-                padding: 3px 10px;
-            }
-
-            .rule-box {
-                padding: 8px 12px;
-                font-size: 0.75rem;
-                border-radius: 12px;
-            }
-
-            .empty-detail {
-                padding: 40px 16px;
-                font-size: 0.85rem;
-            }
-
             .footer {
                 font-size: 0.6rem;
                 padding-top: 16px;
                 margin-top: 20px;
                 line-height: 1.5;
+            }
+
+            .selected-game-bar .sgb-inner {
+                padding: 8px 0 8px;
+                gap: 3px;
+            }
+
+            .selected-game-bar .sgb-name {
+                font-size: 0.85rem;
+            }
+
+            .selected-game-bar .sgb-id-pill {
+                font-size: 0.55rem;
+                padding: 1px 8px;
+                line-height: 16px;
+            }
+
+            .selected-game-bar .sgb-level {
+                font-size: 0.55rem;
+                line-height: 16px;
+                padding: 0 7px;
+            }
+
+            .selected-game-bar .sgb-cost-pill {
+                font-size: 0.6rem;
+                padding: 1px 8px;
+                line-height: 18px;
+            }
+
+            .selected-game-bar .sgb-discount {
+                font-size: 0.65rem;
+                padding: 1px 8px;
+                line-height: 18px;
             }
         }
     </style>
@@ -733,6 +718,106 @@
             align-items: flex-start;
             gap: 6px;
         }
+
+        /* ===== Simplified mode: hide sort & reset, wider search ===== */
+        .sort-group, .reset-btn { display: none; }
+        .search-box { flex: 1; min-width: 0; }
+
+        /* ===== Selected game top bar (mobile) ===== */
+        .selected-game-bar {
+            display: none;
+            margin-bottom: 14px;
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+        }
+
+        .selected-game-bar.show {
+            display: block;
+        }
+
+        .selected-game-bar .sgb-inner {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 10px 0 10px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 0.5px solid #e9edf2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 4px;
+            background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+        }
+
+        .selected-game-bar .sgb-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+            padding: 0 16px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .selected-game-bar .sgb-badges {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .selected-game-bar .sgb-id-pill {
+            background: #eef2ff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #1e40af;
+            line-height: 18px;
+        }
+
+        .selected-game-bar .sgb-level {
+            display: inline-block;
+            padding: 0 10px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 18px;
+        }
+
+        .selected-game-bar .sgb-pills {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .selected-game-bar .sgb-cost-pill {
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #475569;
+            line-height: 20px;
+            white-space: nowrap;
+        }
+
+        .selected-game-bar .sgb-discount {
+            background: #fef9e3;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #b45309;
+            white-space: nowrap;
+            line-height: 20px;
+            border: 0.5px solid #fde68a;
+        }
     </style>
 </head>
 <body>
@@ -741,6 +826,22 @@
         <h1>🎮 游戏成本表</h1>
         <p>游戏数据更新于2026.6.8（共427款原始数据）</p>
         <div class="stats-badge" id="totalGamesBadge">加载游戏中...</div>
+    </div>
+
+    <!-- Selected game top bar (mobile) -->
+    <div class="selected-game-bar" id="selectedGameBar">
+        <div class="sgb-inner">
+            <div class="sgb-name" id="sgbName"></div>
+            <div class="sgb-badges">
+                <span class="sgb-id-pill" id="sgbIdPill"></span>
+                <span class="sgb-level" id="sgbLevel"></span>
+            </div>
+            <div class="sgb-pills">
+                <span class="sgb-cost-pill" id="sgbCostPill"></span>
+                <span class="sgb-discount" id="sgbFirst">首充 0.0</span>
+                <span class="sgb-discount" id="sgbSecond">续充 0.0</span>
+            </div>
+        </div>
     </div>
 
     <div class="dashboard">
@@ -1410,14 +1511,19 @@
             if (!stillExist) {
                 selectedGameObj = pageData[0];
                 renderRightDetailFull(selectedGameObj);
+                updateTopBar(selectedGameObj);
                 renderGameListFull(pageData, total, totalPages, sorted);
             } else {
                 renderGameListFull(pageData, total, totalPages, sorted);
-                if (selectedGameObj) renderRightDetailFull(selectedGameObj);
+                if (selectedGameObj) {
+                    renderRightDetailFull(selectedGameObj);
+                    updateTopBar(selectedGameObj);
+                }
             }
         } else {
             selectedGameObj = null;
             renderRightDetailFull(null);
+            hideTopBar();
         }
     }
 
@@ -1468,6 +1574,36 @@
         const overlay = document.getElementById('detailOverlay');
         overlay.classList.remove('show');
         document.body.style.overflow = '';
+        // 关闭弹层后，顶部卡片同步更新为当前选中游戏
+        if (selectedGameObj) {
+            updateTopBar(selectedGameObj);
+        }
+    }
+
+    /* ===== Top summary bar (mobile) ===== */
+    function updateTopBar(game) {
+        const bar = document.getElementById('selectedGameBar');
+        if (!game || window.innerWidth > 860) {
+            bar.classList.remove('show');
+            return;
+        }
+        const { first, second } = computeDiscountsFull(game.cost, game.level);
+        const gameIdDisplay = (game.id !== null && game.id !== undefined) ? game.id : '无ID';
+        const costShow = typeof game.cost === 'number' ? game.cost.toFixed(1) : game.cost;
+        document.getElementById('sgbName').textContent = game.name;
+        document.getElementById('sgbIdPill').textContent = 'ID: ' + gameIdDisplay;
+        const levelEl = document.getElementById('sgbLevel');
+        levelEl.textContent = game.level || '未标注';
+        levelEl.style.background = game.level === 'S' ? '#dc2626' : game.level === 'A+' ? '#2563eb' : game.level === 'A' ? '#f97316' : game.level === 'B' ? '#4b5563' : game.level === 'C' ? '#9ca3af' : '#94a3b8';
+        levelEl.style.color = (game.level === '' || game.level === 'C') ? '#1e293b' : '#ffffff';
+        document.getElementById('sgbCostPill').textContent = '成本 ' + costShow;
+        document.getElementById('sgbFirst').textContent = '首充 ' + first;
+        document.getElementById('sgbSecond').textContent = '续充 ' + second;
+        bar.classList.add('show');
+    }
+
+    function hideTopBar() {
+        document.getElementById('selectedGameBar').classList.remove('show');
     }
 
     document.getElementById('searchInput').addEventListener('input', (e) => { currentSearch = e.target.value; currentPageNum = 1; updateUIFull(); });
