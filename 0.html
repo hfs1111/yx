@@ -398,6 +398,193 @@
                 top: 0;
                 max-height: none;
             }
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 16px;
+            }
+            .search-box {
+                min-width: 0;
+            }
+            .sort-group {
+                justify-content: space-between;
+                padding: 6px 12px;
+            }
+            .sort-group select {
+                flex: 1;
+                text-align: right;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 8px 24px;
+            }
+
+            .header {
+                padding: 16px 16px;
+                border-radius: 20px;
+                margin-bottom: 16px;
+            }
+
+            .header h1 {
+                font-size: 1.2rem;
+                gap: 8px;
+            }
+
+            .header p {
+                font-size: 0.75rem;
+            }
+
+            .stats-badge {
+                font-size: 0.7rem;
+                padding: 4px 12px;
+            }
+
+            .toolbar {
+                padding: 10px 12px;
+                border-radius: 16px;
+                gap: 8px;
+            }
+
+            .search-box input {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+
+            .sort-group {
+                padding: 4px 10px;
+            }
+
+            .sort-group label {
+                font-size: 0.75rem;
+            }
+            .sort-group select {
+                font-size: 0.75rem;
+                padding: 4px 2px;
+            }
+
+            .reset-btn {
+                padding: 5px 14px;
+                font-size: 0.75rem;
+            }
+
+            .games-panel {
+                min-width: 0;
+            }
+
+            .game-card {
+                padding: 12px 14px;
+                border-radius: 14px;
+            }
+
+            .game-name {
+                font-size: 0.95rem;
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+
+            .game-name span {
+                font-size: 0.6rem;
+                padding: 1px 8px;
+            }
+
+            .info-item {
+                font-size: 0.75rem;
+                padding: 3px 8px;
+                gap: 4px;
+            }
+
+            .level-badge {
+                font-size: 0.65rem;
+                padding: 1px 7px;
+            }
+
+            .pagination {
+                gap: 6px;
+                margin: 16px 0 12px;
+            }
+
+            .page-btn {
+                padding: 5px 12px;
+                font-size: 0.75rem;
+            }
+
+            .page-number {
+                font-size: 0.7rem;
+                padding: 3px 8px;
+            }
+
+            .page-jump span {
+                font-size: 0.7rem;
+            }
+            .page-jump input {
+                width: 45px !important;
+                font-size: 0.7rem;
+            }
+
+            .detail-panel {
+                min-width: 0;
+                border-radius: 20px;
+            }
+
+            .detail-header {
+                padding: 16px 16px 10px;
+            }
+
+            .detail-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .detail-badge {
+                font-size: 0.6rem;
+                padding: 3px 10px;
+            }
+
+            .detail-content {
+                padding: 12px 16px 20px;
+            }
+
+            .info-row {
+                padding: 10px 0;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .info-row .info-label {
+                width: auto;
+                font-size: 0.75rem;
+            }
+
+            .info-value {
+                font-size: 0.85rem;
+            }
+
+            .discount-highlight {
+                font-size: 0.85rem;
+                padding: 3px 10px;
+            }
+
+            .rule-box {
+                padding: 8px 12px;
+                font-size: 0.75rem;
+                border-radius: 12px;
+            }
+
+            .empty-detail {
+                padding: 40px 16px;
+                font-size: 0.85rem;
+            }
+
+            .footer {
+                font-size: 0.6rem;
+                padding-top: 16px;
+                margin-top: 20px;
+                line-height: 1.5;
+            }
         }
     </style>
 </head>
