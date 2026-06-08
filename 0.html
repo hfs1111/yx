@@ -544,31 +544,31 @@
             }
 
             .selected-game-bar .sgb-name {
-                font-size: 0.85rem;
+                font-size: 0.95rem;
             }
 
             .selected-game-bar .sgb-id-pill {
-                font-size: 0.55rem;
-                padding: 1px 8px;
-                line-height: 16px;
+                font-size: 0.65rem;
+                padding: 1px 10px;
+                line-height: 18px;
             }
 
             .selected-game-bar .sgb-level {
-                font-size: 0.55rem;
-                line-height: 16px;
-                padding: 0 7px;
+                font-size: 0.6rem;
+                line-height: 18px;
+                padding: 0 8px;
             }
 
             .selected-game-bar .sgb-cost-pill {
-                font-size: 0.6rem;
-                padding: 1px 8px;
-                line-height: 18px;
+                font-size: 0.7rem;
+                padding: 2px 10px;
+                line-height: 20px;
             }
 
             .selected-game-bar .sgb-discount {
-                font-size: 0.65rem;
-                padding: 1px 8px;
-                line-height: 18px;
+                font-size: 0.75rem;
+                padding: 2px 10px;
+                line-height: 20px;
             }
         }
     </style>
@@ -751,7 +751,7 @@
         }
 
         .selected-game-bar .sgb-name {
-            font-size: 0.95rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: #0f172a;
             padding: 0 16px;
@@ -770,22 +770,22 @@
 
         .selected-game-bar .sgb-id-pill {
             background: #eef2ff;
-            padding: 2px 10px;
+            padding: 2px 12px;
             border-radius: 20px;
-            font-size: 0.6rem;
+            font-size: 0.7rem;
             font-weight: 600;
             color: #1e40af;
-            line-height: 18px;
+            line-height: 20px;
         }
 
         .selected-game-bar .sgb-level {
             display: inline-block;
-            padding: 0 10px;
+            padding: 0 12px;
             border-radius: 20px;
-            font-size: 0.6rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: #fff;
-            line-height: 18px;
+            line-height: 20px;
         }
 
         .selected-game-bar .sgb-pills {
@@ -798,24 +798,24 @@
 
         .selected-game-bar .sgb-cost-pill {
             background: #f1f5f9;
-            padding: 2px 10px;
+            padding: 3px 12px;
             border-radius: 20px;
-            font-size: 0.7rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: #475569;
-            line-height: 20px;
+            line-height: 22px;
             white-space: nowrap;
         }
 
         .selected-game-bar .sgb-discount {
             background: #fef9e3;
-            padding: 2px 10px;
+            padding: 3px 12px;
             border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             font-weight: 800;
             color: #b45309;
             white-space: nowrap;
-            line-height: 20px;
+            line-height: 22px;
             border: 0.5px solid #fde68a;
         }
     </style>
@@ -824,7 +824,7 @@
 <div class="app-container">
     <div class="header">
         <h1>🎮 游戏成本表</h1>
-        <p>游戏数据更新于2026.6.8（共427款原始数据）</p>
+        <p>游戏数据更新于2026.6.8（共426款原始数据）</p>
         <div class="stats-badge" id="totalGamesBadge">加载游戏中...</div>
     </div>
 
@@ -853,9 +853,9 @@
                 <div class="sort-group">
                     <label>📊 排序</label>
                     <select id="sortSelect">
-                        <option value="similar_group" selected>🔗 相似分组</option>
+                        <option value="similar_group">🔗 相似分组</option>
                         <option value="id_asc">🆔 ID 升序</option>
-                        <option value="id_desc">🆔 ID 降序</option>
+                        <option value="id_desc" selected>🆔 ID 降序</option>
                         <option value="name_asc">📝 游戏名 A-Z</option>
                         <option value="cost_asc">💰 成本 低→高</option>
                         <option value="cost_desc">💰 成本 高→低</option>
@@ -877,7 +877,7 @@
         </div>
     </div>
     <div class="footer">
-        📋 数据源自最新成本库（共427条原始记录） | 首充折扣 = 成本+0.2，续充折扣 = 成本+等级系数(C+0.6/B+0.7/A+0.8/A+/S+1.0)<br>
+        📋 数据源自最新成本库（共426条原始记录） | 首充折扣 = 成本+0.2，续充折扣 = 成本+等级系数(C+0.6/B+0.7/A+0.8/A+/S+1.0)<br>
         左侧支持搜索/排序/分页 | 单击游戏实时同步右侧详情
     </div>
 </div>
@@ -890,7 +890,7 @@
 </div>
 
 <script>
-    // ======================= 完整游戏数据（共427条记录） =======================
+    // ======================= 完整游戏数据（共426条记录） =======================
     const GAME_DATA_RAW = [
         { id: 300522, name: "我的御剑日记（新）", cost: 5, level: "A+", rule: "严禁折扣严禁喊话", plan: "" },
         { id: 300527, name: "王者纷争", cost: 3, level: "S", rule: "严禁折扣严禁喊话", plan: "" },
@@ -988,7 +988,6 @@
         { id: 301406, name: "三国群英传：鸿鹄霸业", cost: 3.7, level: "A", rule: "严禁游戏内拉人，明哲不低于五折，低于五折需要审核，第一次停薪，第二次停充值", plan: "" },
         { id: 301407, name: "九梦仙域", cost: 2.1, level: "A+", rule: "禁止明折，禁止同游戏拉人", plan: "两天一服" },
         { id: 301392, name: "灵剑仙师", cost: 3.5, level: "A", rule: "严禁游戏内拉人", plan: "" },
-        {id: 301397, name: "我在江湖（红包福利版）", cost: 2.4, level: "S", rule: "绿色服-游戏内禁止折扣 禁止游戏内拉收玩家 违规者一律停止渠道合作 关闭充值", plan: "按付费 30人开下一区"},
         { id: 301422, name: "凡人御灵传", cost: 3.5, level: "A+", rule: "严禁游戏内拉人，审核开号", plan: "待更新" },
         { id: 301420, name: "绝世武林2", cost: 2.7, level: "S", rule: "规定做6折，低于6折，罚款5000，停止合作，不设卷，代充平台币。", plan: "" },
         { id: 301415, name: "三国群英传：鸿鹄霸业", cost: 3.5, level: "A", rule: "严禁游戏内拉人，明哲不低于五折，低于五折需要审核，第一次停薪，第二次停充值", plan: "" },
@@ -1321,7 +1320,7 @@
         { id: 302450, name: "武侠称霸2", cost: 3.5, level: "", rule: "", plan: "" }
     ];
 
-    // 保持原始数据共427条
+    // 保持原始数据共426条
     const ALL_GAMES = [...GAME_DATA_RAW];
     console.log(`✅ 完整游戏加载数量: ${ALL_GAMES.length}`);
 
@@ -1367,9 +1366,9 @@
     }
 
     let currentSearch = '';
-    let currentSort = 'similar_group';
+    let currentSort = 'id_desc';
     let currentPageNum = 1;
-    const PAGE_SIZE_FULL = 18;
+    const PAGE_SIZE_FULL = 50;
     let selectedGameObj = null;
 
     function getFilteredGamesFull() {
@@ -1606,13 +1605,25 @@
         document.getElementById('selectedGameBar').classList.remove('show');
     }
 
-    document.getElementById('searchInput').addEventListener('input', (e) => { currentSearch = e.target.value; currentPageNum = 1; updateUIFull(); });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        currentPageNum = 1;
+        // 搜索时自动按成本升序排列，清除搜索恢复默认ID降序
+        if (currentSearch.trim()) {
+            currentSort = 'cost_asc';
+            document.getElementById('sortSelect').value = 'cost_asc';
+        } else {
+            currentSort = 'id_desc';
+            document.getElementById('sortSelect').value = 'id_desc';
+        }
+        updateUIFull();
+    });
     document.getElementById('sortSelect').addEventListener('change', (e) => { currentSort = e.target.value; currentPageNum = 1; updateUIFull(); });
     document.getElementById('resetBtn').addEventListener('click', () => {
         document.getElementById('searchInput').value = '';
         currentSearch = '';
-        document.getElementById('sortSelect').value = 'similar_group';
-        currentSort = 'similar_group';
+        document.getElementById('sortSelect').value = 'id_desc';
+        currentSort = 'id_desc';
         currentPageNum = 1;
         updateUIFull();
     });
