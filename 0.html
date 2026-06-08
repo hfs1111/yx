@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>游戏成本表最新2026.6.8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f6fa;
+            color: #1e293b;
+            padding: 20px 16px 40px;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 32px;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            color: white;
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header p {
+            opacity: 0.85;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        .stats-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .dashboard {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .games-panel {
+            flex: 1.6;
+            min-width: 280px;
+            background: transparent;
+        }
+
+        .toolbar {
+            background: white;
+            border-radius: 28px;
+            padding: 14px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e9edf2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .search-box {
+            flex: 2;
+            min-width: 160px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 60px;
+            background: #ffffff;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .sort-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 4px 12px 4px 16px;
+            border-radius: 60px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .sort-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        .sort-group select {
+            background: transparent;
+            border: none;
+            padding: 6px 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #0f172a;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .reset-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #334155;
+        }
+
+        .reset-btn:hover {
+            background: #e2e8f0;
+            transform: scale(0.96);
+        }
+
+        .game-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px 20px;
+            transition: all 0.2s ease;
+            border: 1px solid #eef2f6;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+            background: #fefefe;
+        }
+
+        .game-card.active {
+            border-left: 5px solid #3b82f6;
+            background: #f8fafc;
+            box-shadow: 0 4px 12px rgba(59,130,246,0.12);
+        }
+
+        .game-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .game-name span {
+            background: #eef2ff;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 2px 10px;
+            border-radius: 30px;
+            color: #1e40af;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 0.85rem;
+            background: #fafcff;
+            padding: 4px 12px;
+            border-radius: 40px;
+            border: 1px solid #eef2f8;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .level-badge {
+            background: #e6f0ff;
+            padding: 2px 10px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* 等级专属配色 (S红 / A+蓝 / A橙 / B深灰 / C浅灰) */
+        .level-S { 
+            background: #dc2626; 
+            color: #ffffff; 
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+        }
+        .level-A\+ { 
+            background: #2563eb; 
+            color: #ffffff; 
+        }
+        .level-A { 
+            background: #f97316; 
+            color: #ffffff; 
+        }
+        .level-B { 
+            background: #4b5563; 
+            color: #ffffff; 
+            font-weight: 700;
+        }
+        .level-C { 
+            background: #9ca3af; 
+            color: #1e293b; 
+            font-weight: 700;
+        }
+        /* 未标注等级保留原风格 */
+        .level-badge:not(.level-S):not(.level-A\+):not(.level-A):not(.level-B):not(.level-C) {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 24px 0 20px;
+        }
+
+        .page-btn {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: #eef2ff;
+            border-color: #3b82f6;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .page-number {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        .detail-panel {
+            flex: 1.2;
+            min-width: 320px;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2f6;
+            align-self: start;
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+
+        .detail-header {
+            padding: 24px 24px 12px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .detail-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            word-break: break-word;
+        }
+
+        .detail-badge {
+            display: inline-block;
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .detail-content {
+            padding: 20px 24px 28px;
+        }
+
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 12px 0;
+            border-bottom: 1px dashed #e9edf2;
+        }
+
+        .info-row .info-label {
+            font-weight: 700;
+            color: #334155;
+            width: 100px;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #0f172a;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+
+        .discount-highlight {
+            background: #fef9e3;
+            padding: 4px 12px;
+            border-radius: 32px;
+            font-weight: 800;
+            color: #b45309;
+            display: inline-block;
+        }
+
+        .rule-box {
+            background: #fefce8;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin-top: 8px;
+            border-left: 4px solid #eab308;
+            font-size: 0.85rem;
+        }
+
+        .empty-detail {
+            text-align: center;
+            padding: 60px 24px;
+            color: #94a3b8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .detail-panel {
+                position: relative;
+                top: 0;
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1>🎮 游戏成本表</h1>
+        <p>游戏数据更新于2026.6.8（共427款原始数据）</p>
+        <div class="stats-badge" id="totalGamesBadge">加载游戏中...</div>
+    </div>
+
+    <div class="dashboard">
+        <div class="games-panel">
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 搜索游戏名 / 游戏ID" autocomplete="off">
+                </div>
+                <div class="sort-group">
+                    <label>📊 排序</label>
+                    <select id="sortSelect">
+                        <option value="similar_group" selected>🔗 相似分组</option>
+                        <option value="id_asc">🆔 ID 升序</option>
+                        <option value="id_desc">🆔 ID 降序</option>
+                        <option value="name_asc">📝 游戏名 A-Z</option>
+                        <option value="cost_asc">💰 成本 低→高</option>
+                        <option value="cost_desc">💰 成本 高→低</option>
+                        <option value="level_rank">⭐ 等级优先 S→C</option>
+                    </select>
+                </div>
+                <button class="reset-btn" id="resetBtn">重置筛选</button>
+            </div>
+            <div id="gameListContainer" class="game-list">
+                <div class="empty-state" style="background:white; border-radius:28px; padding:40px; text-align:center;">✨ 加载列表中...</div>
+            </div>
+            <div id="paginationContainer" class="pagination"></div>
+        </div>
+
+        <div class="detail-panel" id="detailPanel">
+            <div class="empty-detail">
+                🎯 点击左侧任意游戏<br>查看完整折扣、规则与开服计划
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        📋 数据源自最新成本库（共427条原始记录） | 首充折扣 = 成本+0.2，续充折扣 = 成本+等级系数(C+0.6/B+0.7/A+0.8/A+/S+1.0)<br>
+        左侧支持搜索/排序/分页 | 单击游戏实时同步右侧详情
+    </div>
+</div>
+
+<script>
+    // ======================= 完整游戏数据（共427条记录） =======================
+    const GAME_DATA_RAW = [
+        { id: 300522, name: "我的御剑日记（新）", cost: 5, level: "A+", rule: "严禁折扣严禁喊话", plan: "" },
+        { id: 300527, name: "王者纷争", cost: 3, level: "S", rule: "严禁折扣严禁喊话", plan: "" },
+        {id: 300535, name: "切菜狂人（新）", cost: 3, level: "A+", rule: "严禁喊话拉人", plan: "动态"},
+        { id: 300525, name: "战火与永恒", cost: 5.2, level: "S", rule: "严禁喊话严禁拉人先代充", plan: "动态" },
+        { id: 300476, name: "仙侠神域（硬核服）", cost: 3, level: "S", rule: "禁止同游拉人，禁止折扣，如发现违规首次停新增，二次发现停充值；", plan: "目前开服是根据区服的具体情况，手动开服，没有固定开服时间" },
+        { id: 300477, name: "神域永恒（九梦仙域）", cost: 3, level: "S", rule: "禁止同游拉人，禁止折扣，如发现违规首次停新增，二次发现停充值；", plan: "按量，现在5-6天左右" },
+        { id: 300547, name: "中职蓝：全力以赴", cost: 5, level: "A+", rule: "严禁折扣严禁喊话", plan: "" },
+        { id: 300566, name: "狗狗呼叫喵星", cost: 4, level: "A+", rule: "严禁喊话拉人折扣", plan: "动态" },
+        { id: 300563, name: "道友请留步", cost: 4.9, level: "B", rule: "严禁喊话拉人折扣", plan: "" },
+        { id: 300587, name: "自创武林（新）", cost: 4, level: "A+", rule: "严禁喊话拉人折扣", plan: "每周1" },
+        { id: 300595, name: "幻梦仙境（九梦仙域）", cost: 2.4, level: "A", rule: "严禁折扣严禁拉人", plan: "动态开区" },
+        { id: 300571, name: "神仙道高清重制版", cost: 5, level: "A", rule: "做首5.8续6.8  低于要审核", plan: "" },
+        { id: 300607, name: "口袋异世界（新后台）", cost: 3, level: "A+", rule: "严禁喊话拉人折扣", plan: "动态开服" },
+        { id: 300557, name: "少年三国志2-1", cost: 3, level: "A+", rule: "禁止同游拉人，允许最低6折，如发现违规直接停新增和充值。", plan: "10月11号首发" },
+        { id: 300626, name: "热血合击（硬核）", cost: 3.5, level: "A+", rule: "严禁喊话严禁拉人", plan: "每天0点开服" },
+        { id: 300615, name: "铜雀三国", cost: 2.7, level: "A", rule: "不能游戏拉人", plan: "" },
+        { id: 300640, name: "新不良人", cost: 5, level: "S", rule: "不得游戏内拉人，透露折扣。 审核无问题后 代充（直充返币） 2000平台币起冲", plan: "按量" },
+        { id: 300613, name: "迷你军团", cost: 5, level: "A", rule: "不能游戏内拉人", plan: "" },
+        { id: 300677, name: "装甲前线（硬核服）", cost: 4.9, level: "A", rule: "不能游戏内拉人", plan: "同服，就一个服" },
+        {id: 300701, name: "七雄纷争", cost: 3.2, level: "S", rule: "有罚款，禁明折，需要严控审核做。", plan: "七雄纷争8月开服计划 8.8 10:00：兵临城下 8.15 10:00：鞠躬尽瘁 8.22 10:00：火烧赤壁 8.29 10:00：明修栈道"},
+        {id: 300678, name: "最后的原始人", cost: 2.9, level: "A", rule: "禁止同游拉人，最低 3.5 折起（首续都包括）", plan: ""},
+        { id: 300747, name: "激战王城H5", cost: 3.5, level: "A+", rule: "隐藏推广，不要上官网app，禁止喊话拉人，禁止明折", plan: "" },
+        { id: 300761, name: "小宝当皇帝", cost: 3.2, level: "S", rule: "禁止游戏内喊话拉人  禁止折扣   这包在出事研发要罚款了", plan: "动态，一周或两周开一个区" },
+        { id: 300763, name: "攻城掠地", cost: 5, level: "B", rule: "禁止游戏内拉人喊话，折扣不能低于五折推广严谨在官方端、玩家群、直播间、贴吧等发布拉人信息，一经核实将停止结算，关闭合作。 拉人红线，不可触碰", plan: "一天一服 10点开区" },
+        { id: 300811, name: "激战王城-1", cost: 3.2, level: "A", rule: "禁止游戏内拉人", plan: "暂无待更新" },
+        {id: null, name: "罗马帝国", cost: 5.5, level: "A", rule: "禁止游戏内拉人喊话", plan: "一周开一区"},
+        {id: null, name: "阿瓦隆之王", cost: 5.8, level: "A", rule: "禁止游戏内拉人喊话", plan: "一个半月一区"},
+        { id: 300819, name: "御剑红尘", cost: 3, level: "A", rule: "禁止游戏内拉人喊话", plan: "固定每周二、六开服9：55" },
+        { id: 300847, name: "仙魔战场（仙梦奇缘2）", cost: 2.7, level: "A+", rule: "严控广州地区， s级审核做设首充卷续充卷， A+审核后，首笔代充后设续充卷。", plan: "动态" },
+        { id: 300121, name: "魔力契约", cost: 2.3, level: "A", rule: "低调推广，不严控", plan: "暂无待更新" },
+        { id: 300833, name: "王城霸业H5", cost: 3.3, level: "A", rule: "禁止游戏内拉人喊话", plan: "首服10天，后续每天0点开，白天动态开服" },
+        { id: 300895, name: "境界：斩魂之刃", cost: 4.2, level: "A+", rule: "可暗折，严禁游戏内或线下宣传折扣，一旦发现违规，直接关停充值新增", plan: "" },
+        { id: 300899, name: "斗罗大陆（魂环服）", cost: 2.6, level: "C", rule: "续充固定折扣卷3.3，代充3.2", plan: "2天一个区8点" },
+        { id: 300919, name: "希望消不灭", cost: 5, level: "B", rule: "禁止游戏内拉人", plan: "动态开服" },
+        { id: 300926, name: "功夫之夜", cost: 3.7, level: "B", rule: "禁止游戏内拉人", plan: "" },
+        { id: 300927, name: "武圣三国", cost: 3.7, level: "B", rule: "禁止游戏内拉人", plan: "" },
+        { id: 300940, name: "云上城之歌（勇者）-1", cost: 2.5, level: "B", rule: "禁止游戏内拉人，最低 3 折起（首续都包括）", plan: "" },
+        { id: 300949, name: "仙灵物语-1", cost: 2.3, level: "C", rule: "禁止游戏内拉人喊话", plan: "3天一服" },
+        { id: 300962, name: "混沌起源-1", cost: 3.5, level: "C", rule: "禁止游戏内拉人喊话", plan: "1天1服 10:00" },
+        { id: 300969, name: "青云诀", cost: 2.6, level: "B", rule: "禁止游戏内拉人喊话", plan: "3天1服" },
+        { id: 301014, name: "青云诀2", cost: 2.2, level: "A+", rule: "严禁游戏内拉人", plan: "动态开。固定早上8点" },
+        { id: 301015, name: "青云诀1", cost: 2.4, level: "A+", rule: "不游戏内拉人", plan: "每周六开" },
+        { id: 301026, name: "秦时明月：沧海", cost: 4, level: "A+", rule: "严禁明折 严禁游戏内拉人  （混直播服）", plan: "待更新" },
+        { id: 301022, name: "热血江湖2", cost: 4, level: "B", rule: "禁止游戏内拉人", plan: "每周一10点开服" },
+        { id: 301051, name: "暗夜兵团H5", cost: 3.2, level: "A", rule: "禁止游戏内拉人", plan: "动态" },
+        { id: 301061, name: "三国志2017", cost: 5.2, level: "A", rule: "禁止游戏内拉人，隐藏推广", plan: "49天一个新服" },
+        { id: 300548, name: "热血合击（神煞天下）", cost: 3.5, level: "B", rule: "", plan: "每周二 周五  早上十点" },
+        { id: 301060, name: "异能都市-买断服", cost: 2.7, level: "A", rule: "禁止游戏内拉人", plan: "" },
+        {id: 301123, name: "切菜狂人（送魔改咸鱼刷充）", cost: 4.2, level: "A", rule: "禁止游戏内喊话拉人|咨询转游福利政策|明折不低于3.5折", plan: "动态"},
+        { id: 301124, name: "风暴奇兵（GM版1折直充）", cost: 2.8, level: "A", rule: "禁止折上折|禁止游戏内喊话拉人，游戏内置1折", plan: "一天一服9点" },
+        { id: 301130, name: "王者之战（金龙爽爽爽超变）", cost: 3, level: "A", rule: "禁止挂明折|禁止游戏内喊话拉人|禁止宣传、讨论折扣", plan: "动态开区" },
+        { id: 301104, name: "九州仙剑传-5", cost: 2.1, level: "B", rule: "禁止游戏内拉人", plan: "动态开服" },
+        { id: 301140, name: "国战三国志挂机类", cost: 4.5, level: "A", rule: "严禁游戏内拉人", plan: "" },
+        { id: 301152, name: "太古妖皇诀", cost: 2.3, level: "A", rule: "严禁游戏内拉人", plan: "一天一服下午15:00" },
+        { id: 301146, name: "无双飞将", cost: 3.3, level: "A", rule: "严禁游戏内拉人", plan: "动态开服" },
+        { id: 301110, name: "逍遥修真3", cost: 3, level: "C", rule: "严禁游戏内拉人", plan: "两天一服，早上十点钟" },
+        { id: 301172, name: "逍遥九歌行", cost: 4.1, level: "S", rule: "不能自助明折 不能拉人 拉人会出现封号 封号没办法处理", plan: "动态" },
+        {id: 301161, name: "我在江湖1", cost: 2.9, level: "A+", rule: "我在江湖华山服，后续新用户可以4折卷，老用户折扣不变，但要交代老用户禁止暴露折扣，否则封号处理，也禁止游戏发联系方式，封号处理。（禁止用侠隐风云IP推广引导用户）禁止游戏内拉人", plan: ""},
+        { id: 301182, name: "斗罗大陆h5-魂环服", cost: 2.6, level: "A", rule: "明折禁止首续低于33折， 代充首续禁止低于32折 违规永久停新增加处罚 如有变动后续再通知", plan: "" },
+        { id: 301190, name: "飞跃自我（江湖跑酷）", cost: 3, level: "B", rule: "严禁游戏内拉人", plan: "" },
+        { id: 301099, name: "上古王冠1", cost: 5.2, level: "B", rule: "最低是6折", plan: "每天上午10点" },
+        { id: 301100, name: "cok列王的纷争", cost: 5, level: "B", rule: "最低5.5折", plan: "动态" },
+        { id: 301196, name: "北凉悍刀行2", cost: 2.2, level: "A", rule: "严禁游戏内拉人", plan: "每周五11点开服" },
+        { id: 301199, name: "秀逗军团H5", cost: 3, level: "A", rule: "严禁游戏内拉人", plan: "动态开服" },
+        { id: 301203, name: "云上城之歌3", cost: 2.7, level: "B", rule: "明折不低于3折 暂时不开代充 禁止拉人喊话 违规停新增和罚款", plan: "" },
+        { id: 301207, name: "三分天下", cost: 3.7, level: "B", rule: "禁止明折、禁止同游拉人、禁止喊话", plan: "动态开服" },
+        { id: 301230, name: "鬼灭之刃", cost: 2.8, level: "B", rule: "严禁游戏内拉人", plan: "动态" },
+        { id: 301248, name: "神仙道3", cost: 5, level: "A+", rule: "禁止挂明折|禁止宣传、讨论折扣|禁止游戏内喊话拉人|严禁任何形式的折扣|禁止折上折", plan: "一天一服9点" },
+        { id: 301250, name: "仙圣奇缘（千古宠界2返利版）", cost: 3, level: "A", rule: "严禁同服拉人 严禁同服拉人", plan: "" },
+        { id: 301260, name: "傲世龙城", cost: 2.5, level: "A+", rule: "不可折上折、禁止折扣、洗人拉人（不能去恺英或盛和系研发的游戏内进行拉人和宣传折扣，抓到直接处罚!）", plan: "俩天一区 上午十点" },
+        { id: 301235, name: "怒火一刀", cost: 2.9, level: "C", rule: "严禁游戏内拉人", plan: "两天开一服" },
+        { id: 301273, name: "傲世龙城", cost: 2.8, level: "A", rule: "不可折上折、禁止折扣、洗人拉人（不能去恺英或盛和系研发的游戏内进行拉人和宣传折扣，抓到直接处罚!）", plan: "一天一服上午10点" },
+        { id: 301291, name: "灵魂序章", cost: 4, level: "A+", rule: "禁止游戏内拉人。需要审核加币，1000币起", plan: "动态开服" },
+        { id: 301305, name: "绝世仙王3", cost: 2.3, level: "B", rule: "严禁游戏内拉人", plan: "" },
+        {id: 301290, name: "新不良人H5", cost: 3.5, level: "A+", rule: "1、不允许开展其他任何形式的折扣行为；2、不允许在游戏内、小程序及线下社交群、玩家群以任何形式喊话拉人行为；3、在违规证据充足的情况下，违规渠道需要承担相应的违规行为钓鱼费用。", plan: ""},
+        { id: 301308, name: "龙腾传世2", cost: 3.5, level: "A+", rule: "审核后代充  禁止折扣，禁止喊话拉人等行为，禁止上架交易，淘宝，咸鱼等app。一旦被查将关停新增，并涉及处罚。不是之前平台的老玩家就别开了， 管控下！研发那边在钓鱼！", plan: "" },
+        { id: 301316, name: "红月战神", cost: 5.2, level: "A", rule: "《红月战神》由于运营策略调整需要紧急隐藏游戏入口，在此期间给各位玩家带来的不便，我们深表歉意。不停新增，私下推广", plan: "" },
+        { id: 301322, name: "大剑仙", cost: 3.2, level: "A", rule: "严禁游戏内拉人", plan: "动态开服，单服量级400左右开一个服" },
+        { id: 301326, name: "诛仙", cost: 5.2, level: "A", rule: "严禁游戏内拉人", plan: "每周四 中午11点开服" },
+        { id: 301325, name: "水浒Q传", cost: 5.2, level: "A", rule: "严禁游戏内拉人", plan: "动态开服（半个月左右开一次）" },
+        { id: 301344, name: "八荒主宰", cost: 5.2, level: "S", rule: "不设卷，审核后收到款后发链接代充1000币起，严禁游戏内拉人，有罚款", plan: "混硬核服，动态开服,200人" },
+        { id: 301348, name: "灵剑仙师H5", cost: 3.5, level: "A", rule: "禁止拉人、折扣、超额返利等 可明折但是折扣不低于5折", plan: "动态开服" },
+        { id: 301349, name: "斗破苍穹：巅峰对决", cost: 5, level: "A", rule: "严禁游戏内拉人，禁止明折 可以暗折隐晦一下", plan: "2天一服 单服生态：5000" },
+        { id: 301350, name: "零界战区：咒术回战", cost: 5, level: "A", rule: "不可以明折，严禁游戏内拉人", plan: "动态开服的 1500量一个服" },
+        { id: 301360, name: "精灵盛典：黎明-高爆版", cost: 2.7, level: "B", rule: "严禁游戏内拉人", plan: "" },
+        { id: 301366, name: "新斗罗大陆", cost: 4.2, level: "A", rule: "严禁游戏内拉人，明折不低于4.5", plan: "" },
+        { id: 301376, name: "尊龙", cost: 5.2, level: "A", rule: "禁止游戏内喊话拉人|禁止宣传、讨论折扣|禁止挂明折", plan: "待更新" },
+        { id: 301380, name: "烈焰皇城（福利升级斩仙超变）", cost: 3, level: "A", rule: "禁止游戏内喊话拉人|禁止折上折|严禁任何形式的折扣", plan: "" },
+        { id: 301384, name: "天书残卷（精灵降世）", cost: 3.2, level: "A", rule: "禁止游戏内喊话拉人|禁止折上折|禁止宣传、讨论折扣", plan: "待更新" },
+        { id: 301368, name: "热江手游", cost: 4, level: "A", rule: "严禁明折、 严禁同游喊话拉人，首月严控，首月禁止明折，禁止交易平台，禁止同游喊话拉人特别是去硬核服官服拉人 ，违规会有罚款", plan: "" },
+        { id: 301356, name: "联盟英雄（返利版）", cost: 2.5, level: "A", rule: "严禁明折 严禁拉人", plan: "动态" },
+        { id: 301331, name: "无名之辈", cost: 3.2, level: "A", rule: "严禁游戏内拉人，不得低于3.5折，核查费用违规方承担", plan: "2天1服 早上10点" },
+        { id: 301395, name: "灵剑仙师", cost: 3.5, level: "A", rule: "严禁游戏内拉人", plan: "" },
+        { id: 301406, name: "三国群英传：鸿鹄霸业", cost: 3.7, level: "A", rule: "严禁游戏内拉人，明哲不低于五折，低于五折需要审核，第一次停薪，第二次停充值", plan: "" },
+        { id: 301407, name: "九梦仙域", cost: 2.1, level: "A+", rule: "禁止明折，禁止同游戏拉人", plan: "两天一服" },
+        { id: 301392, name: "灵剑仙师", cost: 3.5, level: "A", rule: "严禁游戏内拉人", plan: "" },
+        {id: 301397, name: "我在江湖（红包福利版）", cost: 2.4, level: "S", rule: "绿色服-游戏内禁止折扣 禁止游戏内拉收玩家 违规者一律停止渠道合作 关闭充值", plan: "按付费 30人开下一区"},
+        { id: 301422, name: "凡人御灵传", cost: 3.5, level: "A+", rule: "严禁游戏内拉人，审核开号", plan: "待更新" },
+        { id: 301420, name: "绝世武林2", cost: 2.7, level: "S", rule: "规定做6折，低于6折，罚款5000，停止合作，不设卷，代充平台币。", plan: "" },
+        { id: 301415, name: "三国群英传：鸿鹄霸业", cost: 3.5, level: "A", rule: "严禁游戏内拉人，明哲不低于五折，低于五折需要审核，第一次停薪，第二次停充值", plan: "" },
+        { id: 301434, name: "仙圣奇缘", cost: 2.7, level: "A+", rule: "可做暗折六折，严禁游戏内拉人", plan: "" },
+        { id: 301436, name: "上古情歌", cost: 2.7, level: "A+", rule: "可做六折，严禁游戏内拉人", plan: "" },
+        { id: 301444, name: "神仙道高清重制版", cost: 5, level: "A+", rule: "首月《神仙道》怀旧服--不参与任何充值返利、促销及变相打折、返利、折扣拉人等活动。如发现一经核实，将立即进行警告，不限于停开新区、停创角、停充值下架终止合作处理", plan: "动态" },
+        { id: 301455, name: "疾风大冒险", cost: 2.9, level: "S", rule: "禁同游拉人，包括其他服的爱琳，禁明折，暗折需要做起充门槛设置、用户审核管控。非必要就隐藏。起充2000币", plan: "两天一服，上午十点" },
+        { id: 301459, name: "神仙道重置版（怀旧)", cost: 5, level: "S", rule: "严禁游戏内拉人喊折扣", plan: "动态开服" },
+        { id: 301474, name: "大天使之剑（三倍版）", cost: 2.7, level: "A", rule: "严禁游戏内拉人", plan: "" },
+        { id: 301495, name: "魂色（决战无限城）", cost: 5, level: "A", rule: "严禁游戏内拉人、禁止折扣", plan: "首服当天同时开2个区服，根据用户量自动分流，每个区服2000注册。" },
+        { id: 301501, name: "斗罗大陆-武魂觉醒众神版", cost: 2.2, level: "A", rule: "", plan: "两天一服" },
+        { id: 301515, name: "倚天逍遥录", cost: 2.7, level: "A", rule: "禁明折，禁拉人", plan: "每天14:00开服" },
+        { id: 301499, name: "圣斗士星矢：重生2", cost: 5, level: "A+", rule: "严禁游戏内拉人", plan: "" },
+        { id: 301520, name: "斗罗大陆:武魂觉醒（众神极速版）", cost: 2.3, level: "A", rule: "严禁游戏内拉人", plan: "" },
+        { id: 301500, name: "敢达决战", cost: 5, level: "A", rule: "可以开启折扣，不能低于五折", plan: "每周五10:30" },
+        { id: 301516, name: "万灵幻想H5", cost: 3.5, level: "A", rule: "禁止折扣  禁止拉人", plan: "动态" },
+        {id: 301529, name: "三界战歌", cost: 3.1, level: "S", rule: "", plan: "开服，就开1服 大服来的"},
+        { id: 301530, name: "圣堂H5", cost: 3.2, level: "A", rule: "严禁游戏内拉人", plan: "动态开服" },
+        { id: 301531, name: "道友请留步", cost: 5, level: "B", rule: "严禁游戏内拉人", plan: "每天9点开" },
+        { id: 301551, name: "少年三国志2", cost: 2.7, level: "A+", rule: "严禁游戏内拉人，不得低于6折。低于6折需要审核", plan: "" },
+        { id: 301497, name: "航海王-启航", cost: 4.5, level: "A+", rule: "严禁游戏内拉人，禁止折扣", plan: "每周五9：30开服" },
+        { id: 301532, name: "醉武侠", cost: 3, level: "A", rule: "严禁低价拉人喊话 禁止去任何游戏里拉人 违规罚款1万，控价3.5折", plan: "" },
+        { id: 301552, name: "少年三国志", cost: 2.7, level: "A+", rule: "不得低于4.5折", plan: "" },
+        { id: 301576, name: "猎魔无双2（热血合击）", cost: 2.9, level: "A+", rule: "禁止上架官网app，禁止交易平台，禁止同游拉人,", plan: "每周一下午14点新区" },
+        { id: 301571, name: "怪物联萌", cost: 3.7, level: "A", rule: "严禁游戏内拉人", plan: "" },
+        { id: 301579, name: "江湖如梦", cost: 5, level: "S", rule: "首发周内(20.21.22.23）禁止折扣，禁止任何形式拉人，被抓一次永久停新增 严禁渠道交易平台、Q群、淘宝等上架折扣号、首充号；严禁游戏内拉人；第一次发现将永久封停新增和充值，视情节严重程度处以1~10万元罚款", plan: "满3000人开服" },
+        { id: 301581, name: "塔防召唤师", cost: 5, level: "A", rule: "严禁游戏内拉人，不明折，可以暗7折，低于7折要审核", plan: "动态开服，单服500注册+60付费" },
+        { id: 301599, name: "魔导英雄传说", cost: 2.6, level: "A", rule: "严禁同游喊话拉人，严禁上架交易平台、严禁明折", plan: "首服暂动态开区，后续每天一区" },
+        { id: 301601, name: "一拳超人：最强之男", cost: 5, level: "S", rule: "最低暗7折，不能明折！被投诉一次就停新增和充值 cp经常钓鱼，不能去拉人折扣，特别是去官服拉人要罚钱", plan: "动态开服" },
+        { id: 301608, name: "永无止境", cost: 2.4, level: "A", rule: "可以上架，禁止明折，禁止喊话拉人，返利配合拉满求就提", plan: "两天一区" },
+        { id: 301602, name: "冒险佣兵团", cost: 3.7, level: "A", rule: "禁止折扣 禁止游戏内喊话拉人", plan: "" },
+        { id: 301543, name: "仙灵物语2（3.5折免费版）", cost: 3, level: "A", rule: "禁止游戏内拉人，可做3.5折。", plan: "" },
+        { id: 301589, name: "女武神战纪", cost: 5, level: "A", rule: "可以明折但不低于7折，暗折也不要低于5折，别拉官方人", plan: "动态开服，5000人一服" },
+        { id: 301621, name: "新倚天屠龙记2", cost: 3.2, level: "A", rule: "严禁游戏内拉人", plan: "3天1服" },
+        { id: 301620, name: "幻想名将录2", cost: 5, level: "A+", rule: "严控", plan: "开服节奏2天1服" },
+        { id: 301642, name: "龙之战歌-代金版", cost: 2.5, level: "S", rule: "", plan: "" },
+        { id: 301658, name: "黑石启示", cost: 5, level: "A", rule: "严禁游戏内拉人，禁止折扣", plan: "" },
+        { id: 301668, name: "全职荣耀", cost: 3.5, level: "S", rule: "严控折扣 起充1000 不能同游戏拉人 抓到停新增   严控暗折哈", plan: "开服暂定动态开服 1200生态开一服" },
+        { id: 301671, name: "热血武宗", cost: 3, level: "A", rule: "严禁游戏内拉人", plan: "动态" },
+        { id: 301591, name: "超能力冲刺h5", cost: 3, level: "A", rule: "禁止折扣，禁止拉人", plan: "" },
+        { id: 301672, name: "傲视苍穹", cost: 2.7, level: "S", rule: "严禁游戏内喊话拉人，先审核后链接。", plan: "满10个付费自动开区" },
+        { id: 301692, name: "王者永恒（暗夜破晓）", cost: 3.5, level: "S", rule: "严禁游戏内喊话拉人，先审核后链接。1000币起冲。", plan: "每天下午三点" },
+        { id: 301650, name: "神域纪元", cost: 3.2, level: "A+", rule: "严禁游戏内喊话拉人，审核开号，暗折", plan: "" },
+        { id: 301689, name: "猴子很忙", cost: 1.7, level: "", rule: "严禁游戏内喊话拉人，不能涉及福利服、折扣服等相关性宣传。", plan: "满新增付费50人/新增用户数1000人自动开服" },
+        { id: 301723, name: "彩虹橙", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "5天1服" },
+        { id: 301711, name: "斩魔无双", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人，不明折", plan: "动态开服" },
+        { id: 301153, name: "仙宠物语1", cost: 2.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "3天1服" },
+        { id: 301730, name: "永夜之役", cost: 3.4, level: "S", rule: "不允许上架，不能发朋友圈，只能私下推广，禁止私下返利、折扣和拉人行为", plan: "一般两天一服" },
+        { id: 301731, name: "豪侠大乱斗", cost: 4.2, level: "S", rule: "不允许上架，不能发朋友圈，只能私下推广，禁止私下返利、折扣和拉人行为", plan: "动态开服" },
+        { id: 301765, name: "凡人神将传", cost: 3, level: "S", rule: "严禁同游喊话拉人，广州运城ip不开，违规罚款3000起，老用户可做。", plan: "达到注册1000 或 50个付费-满足其中一个都会自动开新服 如果2天没满足上述两种情况，则也会自动开一个新服" },
+        { id: 301754, name: "三国群英传：鸿鹄霸业", cost: 2.8, level: "A", rule: "严禁游戏内喊话拉人", plan: "后续2天1服，早上十点" },
+        { id: 301771, name: "热血武宗2(大灵王)", cost: 2.7, level: "A", rule: "严禁游戏内喊话拉人，不上盒子  新用户按S级先审核。", plan: "动态" },
+        { id: 301678, name: "霸王之业-战国野望", cost: 5, level: "A+", rule: "严禁游戏内喊话拉人，不拉人不明折，可暗折", plan: "动态开服，6000人一服" },
+        { id: 301785, name: "战魂旅人（新世界伟大航道）", cost: 5, level: "A+", rule: "严禁游戏内喊话拉人，禁止折扣", plan: "首日动态开服，后续根据量级安排" },
+        { id: 301781, name: "诛仙封神传", cost: 3, level: "S", rule: "严禁游戏内喊话拉人，禁止做折扣。目前不做折扣，不上交易平台。", plan: "一个区5个付费自动开下一个新服，6个区为一个跨服生态，不看注册只看付费数。" },
+        { id: 301794, name: "仙灵修真", cost: 2.7, level: "S", rule: "严禁游戏内喊话拉人，不得低于6折。", plan: "每天0：05固定开2个服，当日看情况，有可能在中午加开2个服" },
+        { id: 301830, name: "飓风三国", cost: 2.3, level: "A+", rule: "", plan: "游戏开服频率：满300注册自动开下一个区 后续开服安排：每天11:00开一个区" },
+        { id: 301838, name: "功夫英雄", cost: 4, level: "A", rule: "严禁游戏内喊话拉人，可以明折4.5折", plan: "动态开服" },
+        { id: 301727, name: "三国群英传：鸿鹄霸业", cost: 3, level: "A", rule: "严禁游戏内喊话拉人", plan: "2天一服10点" },
+        { id: 301831, name: "龙神万相：神战", cost: 5, level: "A+", rule: "严禁折扣  如有折扣 需要调整为暗折  648起充才可开号 注意玩家审核 研发可能会钓鱼", plan: "动态" },
+        { id: 301851, name: "仗剑封魔2", cost: 3, level: "S", rule: "", plan: "" },
+        { id: 301788, name: "神域纪元", cost: 3, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 301804, name: "精灵盛典：黎明 -极速版", cost: 2, level: "A", rule: "严禁游戏内喊话拉人", plan: "一天一服10点" },
+        { id: 301857, name: "影业梦想家（新）", cost: 4.5, level: "S", rule: "严控  禁止官方拉人 上架交易平台，严控，审核开号， 隐藏推广", plan: "每天10点开个服" },
+        { id: 301859, name: "全民养成之女皇陛下", cost: 5, level: "A", rule: "严禁游戏内喊话拉人，禁止明折", plan: "关注游戏内活动公告，一般是周四出公告" },
+        { id: 301864, name: "飓风三国", cost: 4, level: "A+", rule: "严禁游戏内喊话拉人,不允许上架平台、盒子、淘宝店铺交易猫等，严禁私下折扣和返利，被查到直接停新增、充值", plan: "" },
+        { id: 301786, name: "精灵盛典：黎明（极速发育版）", cost: 2.3, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 301796, name: "精灵盛典：黎明-十倍版", cost: 2.1, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 301870, name: "美人传", cost: 3, level: "A+", rule: "严禁游戏内喊话拉人", plan: "动态开服，50付费" },
+        { id: 301147, name: "原始传奇", cost: 3.5, level: "A+", rule: "12.15日开始，玩家不能低于首续4，严禁明折，不可开自动折扣，严禁同游戏任何包体内拉人，违规永久关闭新增，情节严重者关闭充值。禁止玩家宣传折扣，发现永久封号", plan: "1天1服 早上11点" },
+        { id: 301900, name: "萌仙记（青云决）", cost: 2.3, level: "B", rule: "严禁游戏内喊话拉人", plan: "四天一服 10点" },
+        { id: 301899, name: "青云诀2-3", cost: 2.3, level: "B", rule: "严禁游戏内喊话拉人", plan: "动态，没有具体条件说明" },
+        {id: 301868, name: "御剑仙缘（我在江湖）", cost: 3, level: "S", rule: "严禁游戏内喊话拉人 可做4折。禁止使用侠隐风云，御剑情缘ip去直播。", plan: "动态"},
+        { id: 301895, name: "侠客游之天魔降世", cost: 2.7, level: "S", rule: "严禁游戏内喊话拉人，严禁暴折扣", plan: "" },
+        { id: 301905, name: "自由之刃烈火传奇", cost: 3, level: "A", rule: "严禁游戏内喊话拉人", plan: "一天一服 早上十点开" },
+        { id: 301915, name: "绝世仙王1", cost: 2.2, level: "B", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 301911, name: "怒火一刀4", cost: 2.5, level: "A", rule: "严禁同游喊话拉人，禁止明折", plan: "固定一天一区，下午14:00" },
+        { id: 301912, name: "狂暴传奇2", cost: 2.5, level: "A", rule: "严禁同游喊话拉人，禁止明折", plan: "固定开区一天一个区  每天下午14:00" },
+        { id: 301920, name: "城主天下", cost: 3, level: "S", rule: "严禁游戏内拉人 ，不能明折，单独给大 r 弄可以，玩家审核要做好，2000起充可以单独做给玩家", plan: "" },
+        { id: 301929, name: "少年名将2", cost: 3.5, level: "S", rule: "不能折扣和拉人，也不能直播", plan: "2天1服" },
+        {id: 301935, name: "封神让我来", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态"},
+        { id: 301898, name: "英雄也疯狂", cost: 3, level: "S", rule: "严禁游戏内喊话拉人，不能做折扣，有罚款", plan: "" },
+        { id: 301945, name: "武道将魂2", cost: 3, level: "S", rule: "严禁游戏内喊话拉人，严禁折扣", plan: "" },
+        { id: 301943, name: "猎人前线", cost: 3.5, level: "S", rule: "不允许上架平台、盒子、淘宝店铺交易猫等，只能私下推，严禁私下折扣和返利、拉人，被查到直接停新增、充值，如被钓鱼需承担罚款", plan: "开服时间不固定，基本上2天开个服，开服时间早上10：00" },
+        { id: 301941, name: "风之剑舞", cost: 3, level: "S", rule: "不允许上架平台、盒子、淘宝店铺交易猫等，只能私下推，严禁私下折扣和返利、拉人，被查到直接停新增、充值，如被钓鱼需承担罚款", plan: "量满开服 2000一服" },
+        { id: 301948, name: "傲世龙城3", cost: 2.5, level: "A", rule: "严禁同游喊话拉人，禁止明折", plan: "2天1区，下午2点开区" },
+        { id: 301918, name: "剑武（逍遥合击）", cost: 2.9, level: "A", rule: "严禁游戏内喊话拉人", plan: "下午两点 一天一服" },
+        { id: 301957, name: "再见江湖", cost: 3.5, level: "A+", rule: "严禁挂明折|严禁游戏内喊话拉人|严禁挂会玩、万梦|严禁挂淘手游、交易猫|严禁宣传、讨论折扣，违规罚款500", plan: "动态开服" },
+        {id: 301962, name: "众神之役H5", cost: 3, level: "A", rule: "严禁同游喊话拉人，禁止明折，统一暗折，起充门槛1000", plan: "动态"},
+        { id: 301950, name: "龙腾传奇", cost: 5, level: "A+", rule: "", plan: "" },
+        { id: 301978, name: "破阵勇士（燃烧小宇宙）", cost: 5, level: "A+", rule: "严禁游戏内喊话拉人，禁止折扣", plan: "" },
+        { id: 301976, name: "大秦帝国之帝国烽烟3", cost: 5.5, level: "S", rule: "一定要低调私下推，被发现又得停新增了", plan: "每两天开服" },
+        { id: 301856, name: "斗罗大陆H5-极速黄金版", cost: 2.2, level: "B", rule: "", plan: "1天1服" },
+        { id: 301982, name: "龙神万相：神战2", cost: 4.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 301971, name: "斗罗大陆H5-极速打金版", cost: 2.4, level: "B", rule: "严禁游戏内喊话拉人", plan: "每天一个服9点" },
+        { id: 301985, name: "想不想修真2", cost: 4.75, level: "A+", rule: "严控   禁止折扣，禁止拉人等。审核开号   最低  五百  一千起充", plan: "动态" },
+        { id: 301993, name: "光明使者（暗夜破晓）", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "2天一服" },
+        { id: 301995, name: "黎明召唤2", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "8服1跨，单服1000注册或16个付费人数自动开新服" },
+        { id: 302023, name: "策魂三国2", cost: 5, level: "A", rule: "禁止上架app  淘宝等交易平台.不能折扣拉人喊话", plan: "开服的节奏是24天一个新服" },
+        { id: 302021, name: "魂之眼（正版火影授权）", cost: 5, level: "A+", rule: "全渠道禁止折扣，严禁游戏内喊话拉人", plan: "动态" },
+        { id: 302032, name: "无尽纷争", cost: 5, level: "S", rule: "", plan: "动态开服，1000左右人一服" },
+        { id: 302042, name: "王者战神", cost: 2.5, level: "A", rule: "严禁同游喊话拉人，禁止明折", plan: "暂时每天1服" },
+        { id: 302045, name: "英雄攻战（激斗无限城）", cost: 5, level: "A", rule: "全渠道禁止折扣  禁止游戏内喊话拉人", plan: "3天一服" },
+        { id: 302060, name: "血饮天下（表情包买断版）", cost: 2.9, level: "A", rule: "严禁同游喊话拉人，严禁明折", plan: "满一百人自动开" },
+        { id: 302070, name: "功夫英雄H5", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人，禁止明折", plan: "动态开服" },
+        { id: 302072, name: "云霄传世", cost: 2.5, level: "A+", rule: "严禁同游喊话拉人，禁止上架交易平台，禁止折扣返利", plan: "动态开服" },
+        { id: 302092, name: "策魂三国1", cost: 4.7, level: "A+", rule: "严禁游戏内喊话拉人，低调推", plan: "动态开服" },
+        { id: 302093, name: "封神：开天2", cost: 4.2, level: "A+", rule: "严禁游戏内喊话拉人，低调推", plan: "两天一服" },
+        { id: 302112, name: "刃境", cost: 4.3, level: "A", rule: "tap买量混服，禁止游戏内喊话拉人  禁止上架淘宝  交易猫 闲鱼等交易平台 ！直接放明折   折扣不做限制", plan: "动态开区   2000生态一个区" },
+        { id: 302035, name: "守卫山海", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人，禁止折扣，暗折6折，禁止游戏内拉人喊话，上淘宝折扣", plan: "" },
+        { id: 302122, name: "山海经异兽录2", cost: 3.5, level: "A+", rule: "混H5，同游戏不能拉人。 严控折扣，审核开号，2000币开号", plan: "动态开服" },
+        { id: 302132, name: "疾风大冒险", cost: 3, level: "A", rule: "不拉人，折扣先控五折", plan: "动态开服" },
+        { id: 302115, name: "魔兽大冒险", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "每周一10：00新服" },
+        { id: 302137, name: "雷霆战魂（奇迹7）", cost: 3.7, level: "A", rule: "禁止明折，禁止同游拉人", plan: "一天一个区，下午2点" },
+        { id: 302142, name: "斗破苍穹：三年之约", cost: 5.2, level: "A", rule: "禁止折扣   禁止喊话拉人，禁止同游拉", plan: "动态" },
+        { id: 302144, name: "群英风华录", cost: 5, level: "A+", rule: "混华米OV，1000币起充不用审核，审核后设券", plan: "固定一天一服 凌晨0点过开" },
+        { id: 302156, name: "斩魔问道（返利服）", cost: 2.2, level: "S", rule: "禁止明折，禁止同游拉人，一定不能出现 明折和玩家自爆折扣的情况，再出问题要罚款了", plan: "" },
+        {id: 302155, name: "苍穹灭（冰雪）", cost: 2.7, level: "A", rule: "禁止明折，禁止同游拉人", plan: "2天一个区，下午14点"},
+        { id: 302141, name: "龙腾传奇2", cost: 4, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 302159, name: "最强法师（永恒觉醒）", cost: 3.7, level: "A+", rule: "严禁游戏内喊话拉人，1000币起冲", plan: "每天10点开服" },
+        { id: 302158, name: "帝国：权杖与文明", cost: 4, level: "A", rule: "严禁游戏内喊话拉人", plan: "最新服：战乱之世 11.10 10:00开的 三天一服10:00" },
+        { id: 302160, name: "盗墓笔记", cost: 4.2, level: "A", rule: "严禁游戏内喊话拉人折扣", plan: "动态" },
+        { id: 302088, name: "斗罗大陆：武魂觉醒（打宝爆金版）", cost: 2.5, level: "A", rule: "禁止游戏内拉人，可明折3.5折", plan: "" },
+        { id: 302178, name: "帝王时代2", cost: 2.6, level: "A", rule: "官服  不能明折，不能拉人。", plan: "三天一个服" },
+        { id: 302177, name: "名酱三国", cost: 3.2, level: "A", rule: "官服  不能明折，不能拉人。", plan: "目前条件不固定，技术那边手动看数据进行开服" },
+        { id: 302176, name: "口袋异世界2", cost: 3.2, level: "A", rule: "官服  不能明折，不能拉人。", plan: "三天一服0点05分开服" },
+        { id: 302204, name: "乱世群英传", cost: 3.7, level: "A", rule: "禁止任何形式的拉人喊话、返利，禁止游戏内让玩家添加联系方式等行为，禁止折扣，上架淘宝，闲鱼等各种折扣平台，被抓永久关停新增", plan: "动态开服" },
+        { id: 302222, name: "远古灵域", cost: 3.2, level: "A", rule: "严禁游戏内喊话拉人", plan: "250新增动态开服" },
+        { id: 302223, name: "龙神万相：神战1", cost: 3.2, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 302216, name: "御剑八荒（天魔2）", cost: 2.7, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态开服" },
+        {id: 302209, name: "征服与荣耀", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态开服"},
+        { id: 302217, name: "卢希达：起源（每日送150元代金券）", cost: 3, level: "A", rule: "严禁游戏内喊话拉人，可做3.5折", plan: "后续动态开服满800开" },
+        { id: 302237, name: "萌萌物语（江湖田园）", cost: 3.4, level: "A+", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 302230, name: "逍遥修真h5", cost: 3, level: "A", rule: "不明折   不拉人", plan: "" },
+        { id: 302248, name: "神兵奇迹2", cost: 4.2, level: "A+", rule: "", plan: "" },
+        { id: 302249, name: "王者纷争2", cost: 2.2, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态开服，50付费" },
+        { id: 302228, name: "消消部落", cost: 3.2, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 302214, name: "九梦仙域", cost: 2.8, level: "S", rule: "最高严控等级，审核后发链接，严禁提前发链接。首笔代充1000币起。不设卷，违规3000罚款。", plan: "" },
+        { id: 302254, name: "狼影传说", cost: 2.7, level: "A", rule: "严禁游戏内拉人，对外宣传不能超过40倍，对充不能超1比1，禁止带任何赠送灵符、神铸、圣器、龙兵龙甲、至尊礼包、化圣礼包等直购礼包宣传", plan: "每天下午两点开区" },
+        {id: 302253, name: "侠者风华录2", cost: 2.5, level: "A+", rule: "严禁游戏内喊话拉人，硬核服。规定6折。低于6折会处罚", plan: ""},
+        { id: 302256, name: "怪物生存战争", cost: 5, level: "B", rule: "严禁游戏内喊话拉人", plan: "动态" },
+        { id: 302151, name: "冒险守护", cost: 3.5, level: "A+", rule: "", plan: "动态1000注册或者80付费开服" },
+        {id: 302261, name: "战地先锋（我在江湖）", cost: 2.9, level: "A+", rule: "4折随便做，低于4折代充，交代好用户发用户协议。禁止游戏内谈论折扣，禁止发联系方式（禁止用侠隐风云IP推广引导用户）禁止游戏内拉人", plan: "每天0.05"},
+        { id: 302267, name: "绅士江湖", cost: 4.2, level: "S", rule: "禁止明折，禁止上BT盒子，不可开自动折扣，违规永久关闭新增。 严禁同游戏任何包体内拉人，违规永久关闭新增，情节严重者关闭充值。 禁止玩家宣传折扣，发现永久封号，禁止挂上淘宝咸鱼等平台。 pc玩家端使用流程：先用手机注册，再给玩家发PC端登录账号", plan: "动态开服" },
+        { id: 302273, name: "战魔", cost: 2.7, level: "A+", rule: "禁止明折，禁止上BT盒子，不可开自动折扣，违规永久关闭新增。 严禁同游戏任何包体内拉人，违规永久关闭新增，情节严重者关闭充值。 禁止玩家宣传折扣，发现永久封号。", plan: "动态开服，开服时间下午2点" },
+        { id: 302271, name: "远征传说", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 302277, name: "悠星大陆", cost: 4, level: "S", rule: "严禁游戏内喊话拉人，折扣不要低于8折，个别大r可以六折，最好不要折扣", plan: "" },
+        { id: 302269, name: "新不良人（3.5折送100免费版）", cost: 2.7, level: "A", rule: "严禁游戏内喊话拉人，可明折3.5折，不得低于3.5折", plan: "" },
+        { id: 302290, name: "天书残卷（无双战姬）", cost: 3, level: "S", rule: "目前是买量服，严禁折扣恶意拉人，第一次发现罚款5K，通知之日补缴罚款，否则将关闭登录入口；第二次永久封停新增", plan: "滚动开区满400注册自动开区" },
+        {id: 302287, name: "探险终章", cost: 5, level: "A", rule: "禁止折扣 禁止拉人", plan: "满1200人自动开下一服"},
+        { id: 302294, name: "觉醒守卫之战", cost: 5, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 302284, name: "魔龙契约(3.5折福利传奇)", cost: 3, level: "A", rule: "明折不能低于3.5折、严禁同游拉人，违规永久封停新增。", plan: "" },
+        { id: 302295, name: "暴风要塞（3.5折送328免费版）", cost: 3, level: "A", rule: "严禁游戏内喊话拉人，可明折3.5折，不得低于3.5折，严禁任何形式低于3.5折，违规第一次停新增、违规第二次停充值", plan: "" },
+        { id: 302293, name: "小小修个仙", cost: 3, level: "A", rule: "严禁折扣 严禁拉人", plan: "动态开服" },
+        { id: 302272, name: "云上契约", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "后续动态开服" },
+        { id: 302302, name: "王者纷争-4", cost: 2.2, level: "A", rule: "严禁游戏内喊话拉人,可明折", plan: "4天1服9:00新区" },
+        { id: 302304, name: "黑暗之潮：契约1", cost: 5.2, level: "A+", rule: "严禁游戏内喊话拉人", plan: "后续动态开服，满500 开新服" },
+        { id: 302266, name: "大天使之剑-打金版", cost: 3.4, level: "A+", rule: "禁止游戏内拉人，规定做六折，六折可不用审核，低于六折不做", plan: "" },
+        { id: 302312, name: "武侠称霸", cost: 5.2, level: "A+", rule: "严控任何形式的折扣、严禁游戏内拉人，违规一次永久停新增。", plan: "动态开服" },
+        { id: 302314, name: "冲破难关", cost: 5, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态开服" },
+        { id: 302321, name: "仙剑奇侠传-新的开始", cost: 3.5, level: "S", rule: "严控，禁游戏内或玩家群拉人喊话，交易平台严审，，代充审核开号1000起，先转账后链接。", plan: "1天1服 0:05" },
+        {id: 302325, name: "斗笠江湖", cost: 2.6, level: "A", rule: "不可挂代充/折扣/洗人/拉人", plan: ""},
+        { id: 302320, name: "大秦帝国之帝国烽烟", cost: 2.6, level: "S", rule: "严禁游戏内喊话拉人，1500币起充，严审，不设卷", plan: "" },
+        { id: 302322, name: "荣耀全明星", cost: 2.7, level: "A", rule: "严禁游戏内喊话拉人，暗折即可，明折不低于3.5，由渠道自己设置3.5折", plan: "" },
+        {id: 302324, name: "大秦霸业", cost: 3.7, level: "A", rule: "不可折上折/禁止折扣/洗人拉人", plan: ""},
+        { id: 302313, name: "梦幻回响", cost: 3.5, level: "A+", rule: "严控任何形式的折扣、严禁游戏内拉人，违规一次永久停新增。", plan: "后续动态开服" },
+        { id: 302335, name: "疾风大冒险(爱琳诗篇)(新)", cost: 2.7, level: "A", rule: "禁止明折。严禁游戏内喊话拉人，首笔代充100币", plan: "最新区3.19日十点  后续动态300-400左右注册" },
+        { id: 302337, name: "爱江山更爱美人H5", cost: 3.9, level: "A", rule: "禁止明折。严禁游戏内喊话拉人，首笔代充100币。", plan: "动态开服，5000新增开新区" },
+        { id: 302341, name: "青云传(魔改地藏刷充)", cost: 3, level: "A", rule: "禁止明折。严禁游戏内喊话拉人，首笔代充100币起", plan: "" },
+        { id: 302334, name: "魔法迷域", cost: 5, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态开服" },
+        { id: 302343, name: "地下城堡4:骑士与破碎编年史", cost: 3.9, level: "S", rule: "要严格审核和严控，禁止上架盒子  严禁折扣、严禁同游拉人   严禁上架淘宝、闲鱼、交易猫等交易平台", plan: "满7500人开服" },
+        { id: 302344, name: "九界降魔（飞剑江湖）", cost: 3.5, level: "S", rule: "", plan: "动态" },
+        { id: 302340, name: "小小蚁国（极速发育版）", cost: 2.9, level: "S", rule: "严禁游戏内喊话拉人", plan: "2天一服10点" },
+        { id: 302333, name: "幽影探秘", cost: 5, level: "A+", rule: "严禁游戏内喊话拉人，首发控折，不能折", plan: "后续满500人开新服" },
+        { id: 302338, name: "完美世界:诸神之战", cost: 5.7, level: "S", rule: "禁止明折 禁止上架盒子  严禁折扣、严禁同游拉人，首笔代充500币", plan: "每周四或者周五开服，注意游戏内公告" },
+        { id: 302342, name: "小宝当皇帝H5", cost: 3.2, level: "A+", rule: "严禁折扣、严禁同游拉人，首笔代充500币", plan: "动态" },
+        { id: 302327, name: "灵魂序章-极速版", cost: 3.2, level: "A+", rule: "严禁游戏内喊话拉人，限制3.5折，3.5不用审核", plan: "" },
+        { id: 302332, name: "凡人修仙传：星海飞驰", cost: 3.7, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态开服" },
+        { id: 302355, name: "御剑仙尊(青云诀2)", cost: 2.3, level: "B", rule: "禁止上架盒子   严禁明折、严禁同游拉人", plan: "每周三五七10:30开服" },
+        { id: 302346, name: "傲视神魔传H5", cost: 3, level: "A", rule: "严禁游戏内喊话拉人", plan: "每天至少开5个服。" },
+        { id: 302354, name: "天子手游", cost: 2.7, level: "A+", rule: "禁止上架盒子   严禁折扣，1000币起充、严禁同游拉人,天子全渠道CPS最高点位上限市场统一65%（这里的65%点位可不体现），禁止更高阶梯，折扣等存在,折扣第一次警告，第二次封新增，第三次停充值", plan: "动态" },
+        { id: 302353, name: "维西之王", cost: 5, level: "A+", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 302358, name: "傲视神魔传", cost: 2.9, level: "A+", rule: "暗折严控，禁止上架盒子 违规罚款  严禁折扣、严禁同游拉人", plan: "动态开的，满5个付费自动开下一个区服" },
+        { id: 302363, name: "软泥星球H5", cost: 3.2, level: "A", rule: "严禁折扣、严禁同游拉人，不可明折", plan: "按付费数自动开服" },
+        { id: 302361, name: "热血竞赛(天使之战)", cost: 4.4, level: "A", rule: "严禁折扣、严禁同游拉人，不可明折", plan: "2天1服10点" },
+        { id: 302359, name: "美职篮:绝对巨星", cost: 5.3, level: "A", rule: "严禁折扣、严禁同游拉人，不可明折", plan: "动态开服" },
+        { id: 302364, name: "暗黑起源(苍龙劫-混沌起源10倍返利)", cost: 2.6, level: "S", rule: "严禁折扣、严禁同游拉人，不可明折，暗折管控", plan: "两天1服 15:00" },
+        { id: 302339, name: "神迹觉醒", cost: 2.7, level: "A+", rule: "禁止明折 游戏内拉人，首笔代充100币。", plan: "2天1服14:00新区" },
+        { id: 302380, name: "屠龙圣域（雷音传奇）", cost: 2.9, level: "A", rule: "禁止折上折、禁止同游拉人", plan: "动态" },
+        { id: 302382, name: "倚天逍遥录(自在江湖)", cost: 3.7, level: "A", rule: "严禁折扣、严禁同游拉人，暗折-首笔代充100币，不能直接设券 ，不能直接设券 ，红线不能同游拉人", plan: "一天一服  0:10开" },
+        { id: 302381, name: "小鸡守卫", cost: 3, level: "A", rule: "禁止折扣，禁止游戏内喊话拉人等", plan: "动态" },
+        { id: 302386, name: "金色星辰", cost: 2.9, level: "A", rule: "禁止游戏内拉人", plan: "" },
+        {id: 100601, name: "艾尔多战记", cost: 4.2, level: "B", rule: "--", plan: "按量"},
+        {id: 100723, name: "我在江湖 （A服） 新后台", cost: 2.4, level: "B", rule: "活动期间不能申请线下单日返利", plan: "按量，七天左右"},
+        {id: 300306, name: "暴击联盟（新）", cost: 4.8, level: "A", rule: "--", plan: "动态"},
+        {id: 100822, name: "兵法三十七计（硬核）", cost: 5, level: "C", rule: "首5.1续5.6", plan: "动态"},
+        {id: 300156, name: "刀剑物语(青云传） 新后台，刀剑物语(青云传）-1", cost: 2.5, level: "A", rule: "控7", plan: "动态"},
+        {id: 100762, name: "斗罗大陆：武魂觉醒（魂师服）", cost: 2.5, level: "A", rule: "最低 3.5 折起（首续都包括）", plan: ""},
+        {id: 100714, name: "斗罗大陆：武魂觉醒-1", cost: 3, level: "A", rule: "最低 3.5 折起（首续都包括）", plan: "星期二，五下午15点开区"},
+        {id: 100132, name: "斗罗大陆-昊天服H5", cost: 3, level: "B", rule: "最低 3 折起（首续都包括）", plan: "一天1~3个区"},
+        {id: 100123, name: "斗罗大陆-专H5", cost: 2.6, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 100608, name: "独步武林", cost: 3.4, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 100373, name: "独步武林H5", cost: 3, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 300203, name: "都市冒险高手", cost: 5.2, level: "A", rule: "", plan: "--"},
+        {id: 100239, name: "凡人修仙传挂机版", cost: 3, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 100752, name: "飞仙诀", cost: 2.8, level: "A", rule: "--", plan: "按量"},
+        {id: 100877, name: "绯炎之刃（青云传）仙法", cost: 2.2, level: "A", rule: "--", plan: "每天00:01分开区"},
+        {id: 100908, name: "风暴奇兵", cost: 2.8, level: "A", rule: "--", plan: "两天一服、0点开"},
+        {id: 100507, name: "航海霸业(自由冒险）", cost: 2.7, level: "B", rule: "--", plan: "按量"},
+        {id: 100661, name: "航海王：启航", cost: 5.3, level: "B", rule: "--", plan: "动态"},
+        {id: 100577, name: "黑暗光年（水帘洞）", cost: 2.7, level: "B", rule: "--", plan: "按量"},
+        {id: 300224, name: "黑月", cost: 4, level: "A+", rule: "严审", plan: "满2000注册开一个"},
+        {id: 300219, name: "横扫天下", cost: 2.85, level: "B", rule: "可设置", plan: "--"},
+        {id: 100726, name: "胡莱三国4", cost: 5, level: "A", rule: "--", plan: "按量"},
+        {id: 100889, name: "幻灵师-送极品幻灵（混硬核）", cost: 3, level: "C", rule: "--", plan: "3天一区上午9点"},
+        {id: 100485, name: "幻世九歌", cost: 4.5, level: "B", rule: "明不低于5", plan: "按量"},
+        {id: 100144, name: "混沌起源", cost: 3.5, level: "C", rule: "严禁游戏内拉人", plan: "三天一个区"},
+        {id: 100698, name: "魂之纪元", cost: 3.4, level: "B", rule: "--", plan: "每天，时间不固定"},
+        {id: 100807, name: "疾风大冒险H5", cost: 2.5, level: "C", rule: "严禁游戏内拉人", plan: "每天凌晨0.05"},
+        {id: 100823, name: "基因猎人", cost: 4.6, level: "B", rule: "--", plan: "--"},
+        {id: 100390, name: "剑弑天下", cost: 1.5, level: "A", rule: "--", plan: "每天下午3点开"},
+        {id: 100415, name: "净化", cost: 3, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 100316, name: "精灵盛典", cost: 3.3, level: "C", rule: "严禁游戏内拉人", plan: ""},
+        {id: 100266, name: "九州八荒录（苍龙区）专", cost: 1.8, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 300206, name: "九州仙剑传 新后台", cost: 2.2, level: "B", rule: "不允许明折", plan: "自动开服"},
+        {id: 100912, name: "九州仙剑传（绝地莽荒）硬核", cost: 2.7, level: "A", rule: "暂严控", plan: "按量"},
+        {id: 100616, name: "九州仙剑传-1", cost: 2.3, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 100824, name: "九州仙剑传-2", cost: 4.5, level: "C", rule: "严禁游戏内拉人", plan: "动态"},
+        {id: 100130, name: "九州仙剑传H5 老后台", cost: 2.1, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 300046, name: "九州渝", cost: 3, level: "B", rule: "--", plan: "每天上午10点"},
+        {id: 300152, name: "绝世仙王之我欲封天（封天服） 新后台", cost: 2, level: "C", rule: "禁止游戏内拉人", plan: "每周一  9点"},
+        {id: 100872, name: "决战沙城", cost: 4.5, level: "B", rule: "--", plan: "两天一区上午十一点"},
+        {id: 100878, name: "猎魔之血（青云决2）猎魔", cost: 2.2, level: "A", rule: "--", plan: "动态开区"},
+        {id: 100777, name: "龙城决 巅峰", cost: 2.3, level: "B", rule: "--", plan: "每天下午三点"},
+        {id: 100779, name: "龙城诀（大侠服）", cost: 2.5, level: "B", rule: "--", plan: "每天下午2点"},
+        { id: 300649, name: "龙腾传世（硬核）", cost: 3, level: "A+", rule: "严禁喊话拉人折扣", plan: "每周三新服10点" },
+        {id: 100814, name: "龙武", cost: 2.2, level: "A", rule: "--", plan: "一天一区，下午五点"},
+        {id: 300235, name: "龙武（新）", cost: 2, level: "A", rule: "--", plan: "龙武每天10点开区"},
+        {id: 300192, name: "乱世逐鹿", cost: 4.3, level: "A", rule: "1000币起冲，严禁喊话拉人", plan: "2024-09-25 10:10 后续暂不开服了"},
+        {id: 100376, name: "漫威对决", cost: 7.1, level: "A", rule: "--", plan: "按量"},
+        {id: 300173, name: "梦幻大唐", cost: 2.7, level: "C", rule: "--", plan: "--"},
+        {id: 100258, name: "萌萌塔防", cost: 3.5, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 100900, name: "盟重英雄（原始火龙）", cost: 2.2, level: "B", rule: "--", plan: "8月12号关服"},
+        {id: 100818, name: "魔导英雄传说", cost: 2.85, level: "B", rule: "--", plan: "--"},
+        {id: 100736, name: "魔镜物语", cost: 3, level: "A", rule: "--", plan: "按量"},
+        {id: 100851, name: "魔之序曲", cost: 4.8, level: "A", rule: "一次停充值", plan: "11.25首服"},
+        {id: 100317, name: "怒火一刀", cost: 2.7, level: "C", rule: "严禁游戏内拉人", plan: "每天上午10点"},
+        {id: 100491, name: "青灵御剑诀H5", cost: 3, level: "C", rule: "严禁游戏内拉人", plan: "每日一区不定时开区"},
+        {id: 100637, name: "群英三国", cost: 3.5, level: "B", rule: "首3.8续4.2", plan: "按量"},
+        {id: 100870, name: "热血沙城h5", cost: 4, level: "C", rule: "--", plan: "每日0点开区"},
+        {id: 100664, name: "热血挖矿", cost: 2.5, level: "B", rule: "--", plan: "按量"},
+        {id: 100106, name: "荣耀大天使", cost: 3.2, level: "C", rule: "--", plan: "每天上午10点"},
+        {id: 100552, name: "荣耀大天使（奇迹）", cost: 3.2, level: "C", rule: "严禁游戏内拉人", plan: "每天上午10点"},
+        {id: 100370, name: "商海争霸", cost: 4, level: "C", rule: "严禁游戏内拉人", plan: "动态"},
+        {id: 300162, name: "少年三国志-1（新后台）", cost: 2.5, level: "A", rule: "严控4.5", plan: "每天9点，18点"},
+        {id: 300271, name: "神魔令（仙梦奇缘）", cost: 2.7, level: "A+", rule: "--", plan: "4-5天一个0：05"},
+        {id: 100753, name: "圣树唤歌（手游版）", cost: 2.5, level: "C", rule: "严禁游戏内拉人", plan: "每天12.05分"},
+        {id: 100771, name: "圣树唤歌（硬核手游版）", cost: 3.2, level: "C", rule: "严禁游戏内拉人", plan: "3天一区"},
+        {id: 100585, name: "圣树唤歌H5", cost: 2.8, level: "B", rule: "--", plan: "动态，一个月左右"},
+        {id: 100499, name: "谁是首富H5", cost: 3, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 300213, name: "塔防镇魂师", cost: 2.5, level: "C", rule: "", plan: ""},
+        {id: 300287, name: "塔防镇魂师（硬核服）", cost: 3, level: "A", rule: "", plan: ""},
+        {id: 100720, name: "坦克雄心", cost: 3, level: "B", rule: "--", plan: "按量"},
+        {id: 300205, name: "天剑奇缘（爱仙服）", cost: 1.6, level: "C", rule: "通知：后续天剑奇缘 转游活动：历史充值不能超过100W 已经申请超过的 正常进行发送 后续不能超过100W", plan: "两天一服"},
+        {id: 100372, name: "天剑奇缘H5", cost: 1.6, level: "C", rule: "不能有任何明哲和自助行为。发现后新增关停 交代好在充用户不得暴露折扣信息。不然封号处理。", plan: "一天一服（早上10点） 开服：5.1日开始，按新增500开新服"},
+        {id: 300270, name: "天命传说", cost: 2.9, level: "C", rule: "", plan: "动态"},
+        {id: 100432, name: "天外飞仙-2", cost: 2.7, level: "A", rule: "--", plan: "按量"},
+        {id: 100486, name: "屠龙破晓-1", cost: 3, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 300149, name: "屠龙圣域之狂飙三国", cost: 2.5, level: "B", rule: "--", plan: "15号上午10点开服"},
+        {id: 100691, name: "围攻大菠萝H5", cost: 2.9, level: "B", rule: "--", plan: "每日一区，不定时"},
+        {id: 100519, name: "我们的沙城-1", cost: 2.5, level: "C", rule: "--", plan: "按量"},
+        {id: 100636, name: "武动九天", cost: 2.9, level: "B", rule: "--", plan: "动态"},
+        {id: 100668, name: "西游修仙记", cost: 2.9, level: "B", rule: "--", plan: "按量"},
+        {id: 100087, name: "仙灵物语", cost: 2.3, level: "C", rule: "严禁游戏内拉人", plan: "动态开服"},
+        {id: 100576, name: "新火龙传奇4", cost: 2.7, level: "B", rule: "--", plan: "每两天0点开区"},
+        {id: 100107, name: "新射雕群侠传之铁血丹心", cost: 4.3, level: "B", rule: "5起随便做", plan: "动态开区"},
+        {id: 300281, name: "新倚天屠龙记H5", cost: 2.6, level: "A", rule: "禁止去小程序包体“剑侠问情”拉人哟，详情辛苦点击管控规则链接查看", plan: "动态"},
+        {id: 300128, name: "雄霸武神2", cost: 2, level: "A", rule: "返利传奇不做扣", plan: "每天下午3点"},
+        {id: 100702, name: "异能都市 新后台", cost: 2.5, level: "A", rule: "--", plan: "按量"},
+        {id: 100467, name: "影之传说H5", cost: 3, level: "C", rule: "严禁游戏内拉人", plan: "按量开区"},
+        {id: 100264, name: "永恒卷轴H5", cost: 3, level: "C", rule: "严禁游戏内拉人", plan: "按量"},
+        {id: 100584, name: "勇者名录（新三国巅峰）", cost: 2.5, level: "A", rule: "--", plan: "动态"},
+        {id: 300282, name: "远征", cost: 2.3, level: "A", rule: "", plan: "2天一区上午9点"},
+        {id: 100909, name: "远征三国", cost: 2.85, level: "B", rule: "--", plan: "每天9点开区"},
+        {id: 100511, name: "云上城之歌（勇者）", cost: 2.5, level: "A", rule: "最低 3 折起（首续都包括）", plan: ""},
+        {id: 100587, name: "斩魔无双", cost: 3.5, level: "B", rule: "--", plan: "周四上午10点"},
+        {id: 100629, name: "斩魔无双（新）", cost: 3.2, level: "B", rule: "--", plan: ""},
+        {id: 100282, name: "战争霸业", cost: 3, level: "B", rule: "--", plan: "按量"},
+        {id: 100551, name: "真战三国h5", cost: 3, level: "B", rule: "--", plan: "按量"},
+        {id: 100533, name: "正统冰雪", cost: 2.5, level: "A", rule: "--", plan: "两天一个区"},
+        {id: 100581, name: "征战传奇", cost: 2.7, level: "B", rule: "--", plan: "每日下午15点"},
+        {id: 100694, name: "自由之刃-1", cost: 2.5, level: "B", rule: "--", plan: "一天一个区下午15点"},
+        {id: 100673, name: "自由之刃烈火", cost: 2.3, level: "B", rule: "--", plan: "每天下午14:00"},
+        {id: 100658, name: "自由之刃-专", cost: 2.5, level: "A", rule: "--", plan: "每天下午3点开"},
+        {id: 300327, name: "斩千军H5", cost: 2.4, level: "B", rule: "--", plan: ""},
+        {id: 300326, name: "戒灵传说H5", cost: 2.4, level: "B", rule: "--", plan: ""},
+        {id: 300307, name: "主公争霸H5", cost: 2.9, level: "B", rule: "--", plan: "每天一服10点"},
+        {id: 300337, name: "逆神（梦幻仙缘）", cost: 2.8, level: "A", rule: "", plan: ""},
+        {id: 300318, name: "荣耀之怒H5", cost: 3, level: "B", rule: "", plan: "动态开服的"},
+        {id: 300346, name: "圣斗士星矢：正义传说", cost: 3.9, level: "A", rule: "禁止低于五折第一次发现停止游戏新增，第二次发现关闭游戏登录入口", plan: "动态开服"},
+        {id: 300355, name: "天使之战", cost: 3.5, level: "A+", rule: "严禁明折严禁拉人", plan: "6.15首服 动态开区"},
+        {id: 300344, name: "凡人神将传", cost: 3.5, level: "A+", rule: "2000币起冲，严禁喊话拉人", plan: "动态"},
+        {id: 300367, name: "远征-1", cost: 2.1, level: "A", rule: "严禁游戏内拉人", plan: ""},
+        {id: 300409, name: "我的坦克我的团", cost: 3, level: "A", rule: "严禁游戏内拉人", plan: "动态开服"},
+        {id: 300414, name: "修仙物语", cost: 3, level: "B", rule: "严禁游戏内拉人", plan: "8月初"},
+        {id: 100642, name: "自由之刃（硬核服）", cost: 4.5, level: "A+", rule: "硬核服", plan: "按量开区"},
+        {id: 300479, name: "绝世仙王（开天服）", cost: 2.2, level: "B", rule: "严禁游戏内拉人", plan: ""},
+        {id: 300483, name: "切菜狂人", cost: 2.9, level: "A", rule: "严禁喊话拉人", plan: "一天5个左右"},
+        {id: 300488, name: "上古王冠", cost: 5.2, level: "A+", rule: "严禁游戏内拉人", plan: "动态"},
+        {id: 300495, name: "无双飞将（英雄训练师）", cost: 2.9, level: "A", rule: "严禁游戏内拉人", plan: "动态"},
+        {id: 300509, name: "屠龙圣域之紫薇传奇（天官传奇）", cost: 2.5, level: "A", rule: "严禁拉人严禁明折", plan: "8月29号首服"},
+        { id: 302362, name: "战斗法则3.5", cost: 3.2, level: "S", rule: "禁止游戏内拉人，严审开号", plan: "满800注册开下一个服" },
+        { id: 302369, name: "异星战舰", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态400注册自动开" },
+        { id: 302391, name: "超神觉醒", cost: 3.2, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态开服" },
+        { id: 302393, name: "幻灵格斗", cost: 5, level: "A+", rule: "严禁游戏内喊话拉人，审核首笔代充500币", plan: "动态开服" },
+        { id: 302396, name: "仙梦奇缘竖版", cost: 2.7, level: "A", rule: "首笔代充100币，不能直接设券    禁止游戏内拉人", plan: "" },
+        { id: 302397, name: "天炼(千年寻仙)", cost: 2.7, level: "A+", rule: "首笔代充100币，不能直接设券   禁止游戏内拉人", plan: "每天上午10点" },
+        { id: 302404, name: "英雄守御", cost: 5, level: "A", rule: "严禁游戏内喊话拉人，审核首笔代充500币", plan: "每天凌晨0点10分自动开新服" },
+        { id: 302406, name: "王者将魂（放置三国2）", cost: 3, level: "S", rule: "", plan: "每日下午14:00" },
+        { id: 302411, name: "我在江湖（战地先锋）", cost: 2.8, level: "A+", rule: "昆仑服、华山服，禁止明折，喊话拉人 APP隐藏 可做4折。 不得使用侠影风云 IP", plan: "动态开服" },
+        { id: 302413, name: "大秦霸业（爽玩版）", cost: 3.4, level: "A", rule: "禁止游戏内拉人", plan: "暂定每日10点一区" },
+        { id: 302414, name: "帕瓦勇者传说", cost: 3.5, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态开服" },
+        { id: 302418, name: "太古封魔录2", cost: 2.5, level: "A", rule: "首笔代充100币，灵霄服，禁明折、禁拉人，暗折低调做", plan: "" },
+        { id: 302422, name: "灵魂序章-免费版", cost: 3.1, level: "A", rule: "严禁游戏内喊话拉人", plan: "" },
+        { id: 302423, name: "幻灵召唤师", cost: 5, level: "A+", rule: "首笔代充500币，续充可设", plan: "后续动态开服，开服是满1100注册自动开服" },
+        { id: 302424, name: "命运骑士团", cost: 5, level: "A", rule: "严禁游戏内喊话拉人", plan: "动态开服" },
+        { id: 302428, name: "屠龙圣域（神歌九职业）", cost: 2.7, level: "A", rule: "禁止游戏内拉人", plan: "每日固定一区，14点开" },
+        { id: 302443, name: "奇幻梦旅人", cost: 3.2, level: "A", rule: "严禁游戏内喊话拉人，禁止折扣，明折不低于3.5折", plan: "动态开服" },
+        { id: 302449, name: "富甲封神传", cost: 4.4, level: "", rule: "", plan: "" },
+        { id: 302450, name: "武侠称霸2", cost: 3.5, level: "", rule: "", plan: "" }
+    ];
+
+    // 保持原始数据共427条
+    const ALL_GAMES = [...GAME_DATA_RAW];
+    console.log(`✅ 完整游戏加载数量: ${ALL_GAMES.length}`);
+
+    // 等级权重、相似分组函数
+    const levelRankMapFull = { "S": 1, "A+": 2, "A": 3, "B": 4, "C": 5, "": 6 };
+    function getLevelWeightFull(lvl) { return levelRankMapFull[lvl] ?? 6; }
+    function getBaseNameFull(name) {
+        if (!name) return "";
+        let base = name;
+        base = base.replace(/[（(][^）)]*[）)]/g, '');
+        base = base.replace(/[-–—]\d+$/, '');
+        base = base.replace(/\d+$/, '');
+        base = base.replace(/（新）$/, '').trim();
+        return base || name;
+    }
+    function sortBySimilarGroupFull(games) {
+        return [...games].sort((a,b) => {
+            const ba = getBaseNameFull(a.name), bb = getBaseNameFull(b.name);
+            if (ba !== bb) return ba.localeCompare(bb, 'zh');
+            return a.name.localeCompare(b.name, 'zh');
+        });
+    }
+    function getSortedGamesFull(games, sortType) {
+        const copy = [...games];
+        switch (sortType) {
+            case 'id_asc': return copy.sort((a,b)=> ((a.id??Infinity) - (b.id??Infinity)));
+            case 'id_desc': return copy.sort((a,b)=> ((b.id??-Infinity) - (a.id??-Infinity)));
+            case 'name_asc': return copy.sort((a,b)=> a.name.localeCompare(b.name,'zh'));
+            case 'cost_asc': return copy.sort((a,b)=> (a.cost||0)-(b.cost||0));
+            case 'cost_desc': return copy.sort((a,b)=> (b.cost||0)-(a.cost||0));
+            case 'level_rank': return copy.sort((a,b)=> getLevelWeightFull(a.level)-getLevelWeightFull(b.level));
+            default: return sortBySimilarGroupFull(copy);
+        }
+    }
+
+    // 折扣计算
+    const LEVEL_BONUS_FULL = { "C":0.6, "B":0.7, "A":0.8, "A+":1.0, "S":1.0, "":0.8 };
+    function computeDiscountsFull(cost, level) {
+        let bonus = LEVEL_BONUS_FULL[level] !== undefined ? LEVEL_BONUS_FULL[level] : 0.8;
+        let first = (cost + 0.2).toFixed(1);
+        let second = (cost + bonus).toFixed(1);
+        return { first, second };
+    }
+
+    let currentSearch = '';
+    let currentSort = 'similar_group';
+    let currentPageNum = 1;
+    const PAGE_SIZE_FULL = 18;
+    let selectedGameObj = null;
+
+    function getFilteredGamesFull() {
+        let filtered = [...ALL_GAMES];
+        if (currentSearch.trim()) {
+            const kw = currentSearch.trim().toLowerCase();
+            filtered = filtered.filter(g => {
+                const nameMatch = g.name.toLowerCase().includes(kw);
+                const idMatch = (g.id !== null && g.id !== undefined) ? String(g.id).includes(kw) : false;
+                return nameMatch || idMatch;
+            });
+        }
+        return filtered;
+    }
+
+    function getCurrentPageDataFull() {
+        const filtered = getFilteredGamesFull();
+        const sorted = getSortedGamesFull(filtered, currentSort);
+        const total = sorted.length;
+        let totalPages = Math.ceil(total / PAGE_SIZE_FULL);
+        if (totalPages === 0) totalPages = 1;
+        if (currentPageNum > totalPages) currentPageNum = totalPages;
+        if (currentPageNum < 1) currentPageNum = 1;
+        const start = (currentPageNum - 1) * PAGE_SIZE_FULL;
+        const end = start + PAGE_SIZE_FULL;
+        const pageData = sorted.slice(start, end);
+        return { pageData, total, totalPages, sorted };
+    }
+
+    function escapeHtmlFull(str) { if (!str) return ''; return String(str).replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m] || m)); }
+
+    function renderGameListFull(games, total, totalPages, fullSorted) {
+        const container = document.getElementById('gameListContainer');
+        if (!games.length) {
+            container.innerHTML = `<div class="empty-state" style="background:white; border-radius:28px; padding:40px; text-align:center;">📭 未找到相关游戏，试试其他关键词</div>`;
+            return;
+        }
+        const html = games.map(game => {
+            const gameIdDisplay = (game.id !== null && game.id !== undefined) ? game.id : '无ID';
+            let levelClass = 'level-badge';
+            if (game.level === 'S') levelClass += ' level-S';
+            else if (game.level === 'A+') levelClass += ' level-A+';
+            else if (game.level === 'A') levelClass += ' level-A';
+            else if (game.level === 'B') levelClass += ' level-B';
+            else if (game.level === 'C') levelClass += ' level-C';
+            const activeClass = (selectedGameObj && (selectedGameObj.id === game.id || (selectedGameObj.id === null && selectedGameObj.name === game.name))) ? 'active' : '';
+            return `
+                <div class="game-card ${activeClass}" data-game-idx='${escapeHtmlFull(JSON.stringify({id: game.id, name: game.name}))}'>
+                    <div class="game-name">
+                        🎮 ${escapeHtmlFull(game.name)}
+                        <span>#${gameIdDisplay}</span>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item"><span class="info-label">💰 成本</span><span>${typeof game.cost === 'number' ? game.cost.toFixed(1) : game.cost}</span></div>
+                        <div class="info-item"><span class="info-label">⭐ 等级</span><span class="${levelClass}">${escapeHtmlFull(game.level || '未标注')}</span></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        container.innerHTML = `<div class="game-list">${html}</div>`;
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                const dataAttr = card.getAttribute('data-game-idx');
+                if (dataAttr) {
+                    try {
+                        const key = JSON.parse(dataAttr);
+                        const targetGame = games.find(g => (g.id === key.id || (g.id === null && g.name === key.name)));
+                        if (targetGame) {
+                            selectedGameObj = targetGame;
+                            renderRightDetailFull(selectedGameObj);
+                            renderGameListFull(games, total, totalPages, fullSorted);
+                        }
+                    } catch(e) {}
+                }
+            });
+        });
+    }
+
+    // ★ 右侧详情面板：交换“开服计划”与“推广规则”位置，推广规则放在最下面；同时已按要求删除括号说明和多余行
+    function renderRightDetailFull(game) {
+        const panel = document.getElementById('detailPanel');
+        if (!game) {
+            panel.innerHTML = `<div class="empty-detail">🎯 点击左侧任意游戏<br>查看完整折扣、规则与开服计划</div>`;
+            return;
+        }
+        const { first, second } = computeDiscountsFull(game.cost, game.level);
+        const gameIdDisplay = (game.id !== null && game.id !== undefined) ? game.id : '无ID';
+        const ruleText = (game.rule && game.rule.trim() !== "") ? game.rule : "暂无明确规则，请谨慎推广";
+        const planText = (game.plan && game.plan.trim() !== "") ? game.plan : "开服计划待更新";
+        const costShow = typeof game.cost === 'number' ? game.cost.toFixed(1) : game.cost;
+        const html = `
+            <div class="detail-header">
+                <h2>📖 ${escapeHtmlFull(game.name)}</h2>
+                <div class="detail-badge">ID: ${gameIdDisplay}</div>
+            </div>
+            <div class="detail-content">
+                <div class="info-row"><span class="info-label">💰 游戏成本</span><span class="info-value"><strong>${costShow}</strong></span></div>
+                <div class="info-row"><span class="info-label">🎮 首充折扣</span><span class="info-value"><span class="discount-highlight">${first}折</span></span></div>
+                <div class="info-row"><span class="info-label">🎮 续充折扣</span><span class="info-value"><span class="discount-highlight">${second}折</span></span></div>
+                <div class="info-row"><span class="info-label">🗓️ 开服计划</span><span class="info-value">${escapeHtmlFull(planText)}</span></div>
+                <div class="info-row"><span class="info-label">📜 推广规则</span><span class="info-value"><div class="rule-box">${escapeHtmlFull(ruleText)}</div></span></div>
+            </div>
+        `;
+        panel.innerHTML = html;
+    }
+
+    function renderPaginationFull(totalPages, totalItems) {
+        const container = document.getElementById('paginationContainer');
+        if (totalPages <= 1) {
+            container.innerHTML = `<div class="page-number">共 ${totalItems} 款游戏</div>`;
+            return;
+        }
+        let html = `<button class="page-btn" id="prevPageBtn" ${currentPageNum===1 ? 'disabled' : ''}>◀ 上一页</button>`;
+        html += `<span class="page-number">第 ${currentPageNum} / ${totalPages} 页 (${totalItems}款)</span>`;
+        html += `<button class="page-btn" id="nextPageBtn" ${currentPageNum===totalPages ? 'disabled' : ''}>下一页 ▶</button>`;
+        html += `<div class="page-jump" style="display:flex; gap:6px;"><span>跳至</span><input type="number" id="jumpPageInput" min="1" max="${totalPages}" value="${currentPageNum}" style="width:55px; border-radius:40px; border:1px solid #ccc; text-align:center;"><button class="page-btn" id="jumpPageBtn">GO</button></div>`;
+        container.innerHTML = html;
+        document.getElementById('prevPageBtn')?.addEventListener('click', () => { if (currentPageNum>1) { currentPageNum--; updateUIFull(); } });
+        document.getElementById('nextPageBtn')?.addEventListener('click', () => { if (currentPageNum<totalPages) { currentPageNum++; updateUIFull(); } });
+        document.getElementById('jumpPageBtn')?.addEventListener('click', () => {
+            let target = parseInt(document.getElementById('jumpPageInput').value);
+            if (isNaN(target)) target = 1;
+            target = Math.min(totalPages, Math.max(1, target));
+            if (target !== currentPageNum) { currentPageNum = target; updateUIFull(); }
+        });
+    }
+
+    function updateUIFull() {
+        const { pageData, total, totalPages, sorted } = getCurrentPageDataFull();
+        renderGameListFull(pageData, total, totalPages, sorted);
+        renderPaginationFull(totalPages, total);
+        document.getElementById('totalGamesBadge').innerHTML = `🎲 共 ${ALL_GAMES.length} 款游戏 | 当前筛选 ${total} 款`;
+        if (pageData.length > 0) {
+            const stillExist = selectedGameObj && pageData.some(g => (g.id === selectedGameObj.id || (g.id === null && g.name === selectedGameObj.name)));
+            if (!stillExist) {
+                selectedGameObj = pageData[0];
+                renderRightDetailFull(selectedGameObj);
+                renderGameListFull(pageData, total, totalPages, sorted);
+            } else {
+                renderGameListFull(pageData, total, totalPages, sorted);
+                if (selectedGameObj) renderRightDetailFull(selectedGameObj);
+            }
+        } else {
+            selectedGameObj = null;
+            renderRightDetailFull(null);
+        }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => { currentSearch = e.target.value; currentPageNum = 1; updateUIFull(); });
+    document.getElementById('sortSelect').addEventListener('change', (e) => { currentSort = e.target.value; currentPageNum = 1; updateUIFull(); });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        document.getElementById('searchInput').value = '';
+        currentSearch = '';
+        document.getElementById('sortSelect').value = 'similar_group';
+        currentSort = 'similar_group';
+        currentPageNum = 1;
+        updateUIFull();
+    });
+    updateUIFull();
+</script>
+</body>
+</html>
