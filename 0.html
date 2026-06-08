@@ -781,6 +781,13 @@
     </div>
 </div>
 
+<!-- Mobile overlay -->
+<div class="detail-overlay" id="detailOverlay">
+    <div class="detail-overlay-panel">
+        <div id="overlayBody"></div>
+    </div>
+</div>
+
 <script>
     // ======================= 完整游戏数据（共427条记录） =======================
     const GAME_DATA_RAW = [
@@ -1477,17 +1484,12 @@
 
     // 点击弹层外部关闭
     const overlay = document.getElementById('detailOverlay');
-    overlay.addEventListener('click', function(e) {
-        if (e.target === this) hideOverlayDetail();
-    });
+    if (overlay) {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) hideOverlayDetail();
+        });
+    }
 </script>
-
-<!-- Mobile overlay -->
-<div class="detail-overlay" id="detailOverlay">
-    <div class="detail-overlay-panel">
-        <div id="overlayBody"></div>
-    </div>
-</div>
 
 </body>
 </html>
